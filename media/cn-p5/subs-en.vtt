@@ -1,0 +1,364 @@
+WEBVTT
+
+00:00.000 --> 00:05.167
+But which program on that machine?
+
+00:06.354 --> 00:09.679
+The packet has arrived at the right computer.
+
+00:09.679 --> 00:12.270
+But a computer runs a browser, mail,
+
+00:12.270 --> 00:14.532
+a game, all at once.
+
+00:14.532 --> 00:18.293
+So the transport layer gives every program a port number,
+
+00:18.293 --> 00:20.339
+16 bits long.
+
+00:20.339 --> 00:24.804
+The well-known ports run from 0 to 1023.
+
+00:24.804 --> 00:28.407
+80 is the web, 443 is the secure web,
+
+00:28.407 --> 00:32.452
+25 is mail, and 53 is DNS.
+
+00:32.452 --> 00:36.725
+An IP address together with a port number is a socket.
+
+00:36.725 --> 00:39.657
+The pair of sockets, source and destination,
+
+00:39.657 --> 00:41.998
+names one conversation.
+
+00:41.998 --> 00:44.679
+The transport layer offers two services:
+
+00:44.679 --> 00:47.736
+UDP, which is simple and connectionless,
+
+00:47.736 --> 00:51.979
+and TCP, which is reliable and connection oriented.
+
+00:51.979 --> 00:54.486
+UDP is the simple one.
+
+00:54.486 --> 00:56.736
+Its header is only eight bytes:
+
+00:56.736 --> 00:59.520
+source port, destination port, length,
+
+00:59.520 --> 01:01.009
+and checksum.
+
+01:01.009 --> 01:04.532
+It does not set up a connection, does not acknowledge,
+
+01:04.532 --> 01:06.554
+and does not resend.
+
+01:06.554 --> 01:09.554
+So it is fast, with little delay.
+
+01:09.554 --> 01:13.964
+It is used for DNS queries, for voice and video calls,
+
+01:13.964 --> 01:19.468
+and for online games, where a late packet is worse than a lost one.
+
+01:19.468 --> 01:22.066
+TCP is the careful one.
+
+01:22.066 --> 01:25.441
+Its header carries the ports, a sequence number,
+
+01:25.441 --> 01:29.896
+an acknowledgement number, flags such as SYN, ACK,
+
+01:29.896 --> 01:32.828
+and FIN, and a window size.
+
+01:32.828 --> 01:38.328
+Before any data moves, TCP opens a connection with a three-way handshake.
+
+01:38.328 --> 01:43.373
+Asha's computer sends SYN, with sequence number one thousand.
+
+01:43.373 --> 01:47.748
+The server replies SYN plus ACK, with its own number,
+
+01:47.748 --> 01:51.589
+five thousand, and acknowledgement one thousand and one.
+
+01:51.589 --> 01:56.237
+Asha's computer answers ACK, five thousand and one.
+
+01:56.237 --> 01:58.771
+Now both sides are ready.
+
+01:58.771 --> 02:00.873
+Every byte is numbered.
+
+02:00.873 --> 02:04.498
+The receiver acknowledges the next byte it expects.
+
+02:04.498 --> 02:08.157
+If the acknowledgement does not arrive before the timer runs out,
+
+02:08.157 --> 02:10.737
+the sender sends the segment again.
+
+02:10.737 --> 02:16.536
+To close, each side sends a FIN, and the other side acknowledges it.
+
+02:16.536 --> 02:19.339
+TCP also controls speed.
+
+02:19.339 --> 02:22.021
+Flow control protects the receiver.
+
+02:22.021 --> 02:25.907
+In every acknowledgement, the receiver announces its window:
+
+02:25.907 --> 02:28.646
+how many more bytes it can hold.
+
+02:28.646 --> 02:32.100
+The sender never has more than that in flight.
+
+02:32.100 --> 02:35.066
+Congestion control protects the network.
+
+02:35.066 --> 02:38.816
+The sender starts slowly, with a window of one segment,
+
+02:38.816 --> 02:41.623
+and doubles it every round trip.
+
+02:41.623 --> 02:43.748
+This is slow start.
+
+02:43.748 --> 02:48.816
+At a threshold, it grows by only one segment per round trip.
+
+02:48.816 --> 02:51.771
+When a loss shows that the network is full,
+
+02:51.771 --> 02:55.918
+it cuts the window in half, and starts growing again.
+
+02:55.918 --> 02:58.100
+The picture is a sawtooth.
+
+02:58.100 --> 03:00.782
+And the throughput is roughly the window size,
+
+03:00.782 --> 03:03.604
+divided by the round trip time.
+
+03:03.604 --> 03:05.645
+Now, back to Asha.
+
+03:05.645 --> 03:09.861
+She typed a name, but the network needs an address.
+
+03:09.861 --> 03:15.543
+DNS, the domain name system, is the telephone directory of the Internet.
+
+03:15.543 --> 03:16.986
+Names form a tree:
+
+03:16.986 --> 03:21.964
+the root at the top, then top level domains like .com and .in,
+
+03:21.964 --> 03:24.464
+then .ac.in, then DU.
+
+03:24.464 --> 03:27.861
+Her computer asks its local resolver.
+
+03:27.861 --> 03:31.407
+If the resolver does not know, it asks a root server,
+
+03:31.407 --> 03:32.373
+which says:
+
+03:32.373 --> 03:34.770
+ask the server for .in.
+
+03:34.770 --> 03:36.089
+That server says:
+
+03:36.089 --> 03:39.702
+ask the server for du.ac.in.
+
+03:39.702 --> 03:43.020
+That server knows, and gives the address.
+
+03:43.020 --> 03:46.066
+The resolver keeps it for a while, called caching,
+
+03:46.066 --> 03:48.475
+and passes it on to Asha.
+
+03:48.475 --> 03:49.827
+Records have types:
+
+03:49.827 --> 03:53.770
+A holds an IP address, MX names the mail server,
+
+03:53.770 --> 03:58.229
+NS names a name server, and CNAME is an alias.
+
+03:58.229 --> 04:00.929
+Now Asha's browser can speak.
+
+04:00.929 --> 04:02.600
+AURL has parts:
+
+04:02.600 --> 04:08.804
+the scheme, HTTPS; the host, www.du.ac.in; and the
+
+04:08.804 --> 04:10.020
+path.
+
+04:10.020 --> 04:14.145
+First comes the TCP connection, on port 443,
+
+04:14.145 --> 04:16.509
+and TLS encrypts it.
+
+04:16.509 --> 04:18.634
+Then HTTP.
+
+04:18.634 --> 04:24.043
+The request has a method, a path, and a version: GET, slash, HTTP
+
+04:24.043 --> 04:25.759
+one point one.
+
+04:25.759 --> 04:29.429
+Then headers, like Host, and a blank line.
+
+04:29.429 --> 04:31.770
+The server replies with a status line:
+
+04:31.770 --> 04:33.725
+200 OK.
+
+04:33.725 --> 04:36.975
+Then headers, and then the page itself.
+
+04:36.975 --> 04:40.066
+Codes that start with two mean success.
+
+04:40.066 --> 04:42.407
+Three means redirection.
+
+04:42.407 --> 04:44.804
+Four means a mistake by the client,
+
+04:44.804 --> 04:47.918
+like 404, not found.
+
+04:47.918 --> 04:50.827
+Five means a failure of the server.
+
+04:50.827 --> 04:54.918
+The browser reads the page, and asks for the pictures and styles in
+
+04:54.918 --> 04:56.695
+the same way.
+
+04:56.695 --> 05:01.020
+Mail, files, and remote login follow the same pattern.
+
+05:01.020 --> 05:05.805
+To send an email, a program talks to a mail server with SMTP,
+
+05:05.805 --> 05:07.769
+on port 25.
+
+05:07.769 --> 05:11.293
+To read it, the program collects it with POP three,
+
+05:11.293 --> 05:14.214
+which downloads the mail, or IMAP,
+
+05:14.214 --> 05:16.486
+which keeps it on the server.
+
+05:16.486 --> 05:19.464
+FTP moves files, using two connections:
+
+05:19.464 --> 05:22.008
+a control connection on port 21,
+
+05:22.008 --> 05:24.497
+and a separate data connection.
+
+05:24.497 --> 05:28.122
+Telnet gives a remote terminal, but it sends everything,
+
+05:28.122 --> 05:30.997
+even passwords, as plain text.
+
+05:30.997 --> 05:35.627
+So today we use SSH, which encrypts it all.
+
+05:35.627 --> 05:37.782
+Now see the whole journey.
+
+05:37.782 --> 05:39.782
+Asha presses Enter.
+
+05:39.782 --> 05:42.430
+DNS finds the address.
+
+05:42.430 --> 05:45.032
+TCP opens a connection.
+
+05:45.032 --> 05:47.680
+HTTP writes the request.
+
+05:47.680 --> 05:48.680
+Headers wrap it:
+
+05:48.680 --> 05:51.555
+TCP, IP, Ethernet.
+
+05:51.555 --> 05:53.782
+Bits leave through the cable.
+
+05:53.782 --> 05:56.282
+Switches pass the frame along.
+
+05:56.282 --> 05:59.975
+Routers choose the next hop, again and again.
+
+05:59.975 --> 06:03.737
+Light carries it under the sea, to a data centre.
+
+06:03.737 --> 06:06.748
+There, every layer opens its envelope,
+
+06:06.748 --> 06:09.555
+and the web server writes a reply.
+
+06:09.555 --> 06:12.009
+It travels all the way back.
+
+06:12.009 --> 06:15.816
+And on Asha's screen, her result appears.
+
+06:15.816 --> 06:17.907
+In less than a second.
+
+06:17.907 --> 06:25.731
+That is a computer network.

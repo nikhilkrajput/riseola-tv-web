@@ -1,0 +1,2053 @@
+WEBVTT
+
+00:00.695 --> 00:02.141
+Meet Asha.
+
+00:02.191 --> 00:07.300
+She is a first year student, sitting in a college computer lab in Delhi.
+
+00:07.350 --> 00:09.844
+Her semester result is out.
+
+00:09.895 --> 00:12.266
+She types the address of the university,
+
+00:12.316 --> 00:14.129
+and presses Enter.
+
+00:14.180 --> 00:17.663
+A moment later, her result is on the screen.
+
+00:17.714 --> 00:18.686
+How?
+
+00:18.736 --> 00:21.459
+In this film we will follow that one request,
+
+00:21.509 --> 00:23.880
+from her keyboard, to a data centre,
+
+00:23.930 --> 00:25.232
+and back.
+
+00:25.282 --> 00:30.925
+And on the way, we will meet every idea of your Computer Networks course.
+
+00:30.975 --> 00:32.493
+Five parts.
+
+00:32.543 --> 00:33.927
+One journey.
+
+00:34.172 --> 00:37.016
+But first, where did all this begin?
+
+00:37.066 --> 00:41.754
+In nineteen sixty-nine, four computers were joined together.
+
+00:41.804 --> 00:44.493
+The network was called the ARPANET.
+
+00:44.543 --> 00:47.538
+This machine, the Interface Message Processor,
+
+00:47.588 --> 00:50.447
+is the grandfather of today's router.
+
+00:50.497 --> 00:53.357
+Its builders made one great choice.
+
+00:53.407 --> 00:57.186
+They did not reserve a line for each conversation.
+
+00:57.236 --> 00:59.936
+They cut every message into small pieces,
+
+00:59.986 --> 01:03.925
+called packets, and let each piece find its own way.
+
+01:03.975 --> 01:06.527
+And they wrote down their agreed rules,
+
+01:06.577 --> 01:09.243
+in numbered notes called RFCs.
+
+01:09.293 --> 01:12.595
+That very first note is RFC one.
+
+01:12.645 --> 01:15.629
+Today there are almost ten thousand.
+
+01:15.679 --> 01:19.209
+A set of agreed rules is called a protocol.
+
+01:19.259 --> 01:22.234
+Protocols are the heroes of this film.
+
+01:26.079 --> 01:29.900
+Asha's computer wants to talk to a computer far away.
+
+01:29.950 --> 01:35.048
+For any such conversation, data communication needs five things.
+
+01:35.098 --> 01:36.411
+A sender.
+
+01:36.461 --> 01:37.820
+A receiver.
+
+01:37.870 --> 01:39.229
+The message.
+
+01:39.279 --> 01:42.173
+A medium, the path that carries it.
+
+01:42.223 --> 01:46.332
+And a protocol, the rules that both sides agree on.
+
+01:46.382 --> 01:50.150
+Without a protocol, it is like one person speaking Tamil,
+
+01:50.200 --> 01:52.150
+and the other Punjabi.
+
+01:52.200 --> 01:55.820
+The signals arrive, but nothing is understood.
+
+01:55.870 --> 01:59.320
+A good network must deliver the message to the right place,
+
+01:59.370 --> 02:01.911
+without errors, and on time.
+
+02:01.961 --> 02:04.573
+Delivery, accuracy, timeliness.
+
+02:04.818 --> 02:08.314
+When computers are joined, we call it a network,
+
+02:08.364 --> 02:11.388
+and we name networks by their size.
+
+02:11.439 --> 02:15.161
+A personal area network joins your phone and earphones,
+
+02:15.212 --> 02:17.138
+within a few metres.
+
+02:17.189 --> 02:20.468
+A local area network covers a lab or a building,
+
+02:20.518 --> 02:22.616
+up to about a kilometre.
+
+02:22.666 --> 02:25.048
+This is where Asha sits.
+
+02:25.098 --> 02:28.616
+A metropolitan area network covers a city.
+
+02:28.666 --> 02:33.048
+And a wide area network spans countries and continents.
+
+02:33.098 --> 02:35.253
+The Internet is the biggest of all:
+
+02:35.303 --> 02:37.536
+a network of networks.
+
+02:37.587 --> 02:41.661
+A company that uses the same technology only for its own people has
+
+02:41.712 --> 02:43.274
+an intranet.
+
+02:43.325 --> 02:45.753
+If it opens a part to its partners,
+
+02:45.803 --> 02:47.539
+that is an extranet.
+
+02:47.784 --> 02:51.207
+Inside the lab, how are the computers arranged?
+
+02:51.257 --> 02:54.173
+The arrangement is called the topology.
+
+02:54.223 --> 02:57.457
+In a bus, everyone shares one cable.
+
+02:57.507 --> 02:59.763
+It is cheap, but if the cable breaks,
+
+02:59.814 --> 03:01.923
+the whole network stops.
+
+03:01.973 --> 03:05.003
+In a ring, each machine talks to its two neighbours,
+
+03:05.053 --> 03:07.128
+and data goes around.
+
+03:07.178 --> 03:11.094
+In a star, every machine connects to a central device.
+
+03:11.144 --> 03:15.138
+If one cable fails, only that machine is lost.
+
+03:15.189 --> 03:17.821
+Today's networks are stars.
+
+03:17.871 --> 03:21.503
+In a mesh, every machine connects to every other.
+
+03:21.553 --> 03:25.411
+For n machines, that needs n times n minus one,
+
+03:25.462 --> 03:27.821
+divided by two, links.
+
+03:27.871 --> 03:30.774
+Ten machines need forty-five links.
+
+03:30.825 --> 03:33.832
+Very reliable, and very expensive.
+
+03:33.882 --> 03:38.039
+Real networks often combine these, and are called hybrid.
+
+03:38.284 --> 03:41.582
+The same cable can be used in three ways.
+
+03:41.632 --> 03:45.219
+In simplex, data flows in one direction only,
+
+03:45.269 --> 03:49.332
+like a keyboard to a computer, or a radio broadcast.
+
+03:49.382 --> 03:52.821
+In half duplex, data flows in both directions,
+
+03:52.871 --> 03:55.946
+but one at a time, like a walkie-talkie.
+
+03:55.996 --> 03:59.309
+You say over, and the other side speaks.
+
+03:59.359 --> 04:02.730
+In full duplex, both directions work at once,
+
+04:02.780 --> 04:04.719
+like a telephone call.
+
+04:04.769 --> 04:07.414
+Modern Ethernet is full duplex.
+
+04:07.659 --> 04:11.013
+Now, how does data cross a big network?
+
+04:11.064 --> 04:13.184
+There are two answers.
+
+04:13.234 --> 04:16.673
+In circuit switching, as in the old telephone system,
+
+04:16.723 --> 04:20.798
+a path is reserved from end to end before you speak.
+
+04:20.848 --> 04:23.014
+The line is yours for the whole call,
+
+04:23.064 --> 04:24.969
+even during silence.
+
+04:25.019 --> 04:28.808
+In packet switching, the message is cut into packets.
+
+04:28.859 --> 04:31.503
+Each packet carries the destination address,
+
+04:31.553 --> 04:35.594
+and the routers send it forward, one hop at a time.
+
+04:35.644 --> 04:39.787
+The lines are shared, so many more people can use them.
+
+04:39.837 --> 04:42.425
+The Internet uses packet switching.
+
+04:42.670 --> 04:45.558
+Packets need devices to move them.
+
+04:45.609 --> 04:49.002
+A repeater cleans up and strengthens a signal.
+
+04:49.052 --> 04:52.092
+A hub repeats every signal out of every port,
+
+04:52.143 --> 04:54.673
+so everyone hears everything.
+
+04:54.723 --> 04:56.695
+A switch is smarter.
+
+04:56.745 --> 04:59.558
+It learns which machine is on which port,
+
+04:59.609 --> 05:02.173
+and sends the frame only there.
+
+05:02.223 --> 05:06.332
+A router joins different networks, and chooses the next hop for every
+
+05:06.382 --> 05:07.592
+packet.
+
+05:07.643 --> 05:12.354
+A gateway joins networks that use completely different protocols.
+
+05:12.405 --> 05:17.342
+An access point connects wireless devices to the wired network.
+
+05:17.393 --> 05:20.741
+A firewall decides which packets may pass.
+
+05:20.791 --> 05:25.354
+And a modem converts digital data into signals for a telephone or cable
+
+05:25.405 --> 05:27.550
+line, and back again.
+
+05:27.795 --> 05:29.643
+All this is very complicated:
+
+05:29.693 --> 05:32.370
+cables, signals, errors, addresses,
+
+05:32.420 --> 05:35.139
+routes, names, web pages.
+
+05:35.189 --> 05:39.423
+To manage the complexity, we divide the work into layers.
+
+05:39.473 --> 05:41.752
+Think about posting a letter.
+
+05:41.802 --> 05:43.183
+You write it.
+
+05:43.234 --> 05:46.082
+The post office sorts it by city.
+
+05:46.132 --> 05:48.298
+A truck carries it there.
+
+05:48.348 --> 05:52.377
+At the other end, the same steps happen in reverse.
+
+05:52.427 --> 05:57.308
+Each step does one job, and uses the service of the step below it.
+
+05:57.359 --> 06:02.195
+And each step talks, in a way, to the same step at the other end.
+
+06:02.245 --> 06:06.957
+Replace the truck with a train, and the letter does not need to change.
+
+06:07.007 --> 06:09.720
+That is the whole idea of layering.
+
+06:09.965 --> 06:13.025
+The OSI model has seven layers.
+
+06:13.075 --> 06:15.490
+At the top, the application layer:
+
+06:15.540 --> 06:19.240
+the programs people use, like the web and mail.
+
+06:19.290 --> 06:22.092
+Then the presentation layer, which translates,
+
+06:22.143 --> 06:24.479
+compresses, and encrypts.
+
+06:24.529 --> 06:28.400
+The session layer opens, controls, and closes a dialogue,
+
+06:28.450 --> 06:30.104
+with checkpoints.
+
+06:30.154 --> 06:34.296
+The transport layer delivers the message from one program to another,
+
+06:34.347 --> 06:37.365
+and its unit of data is the segment.
+
+06:37.415 --> 06:41.080
+The network layer chooses a path across many networks,
+
+06:41.131 --> 06:45.046
+using logical addresses, and its unit is the packet.
+
+06:45.097 --> 06:48.911
+The data link layer sends frames between two neighbouring machines,
+
+06:48.961 --> 06:51.161
+using physical addresses.
+
+06:51.211 --> 06:56.002
+And at the bottom, the physical layer sends the raw bits as signals.
+
+06:56.052 --> 06:57.786
+To remember them from the bottom:
+
+06:57.836 --> 07:00.834
+Please Do Not Throw Sausage Pizza Away.
+
+07:01.079 --> 07:04.661
+The Internet does not follow OSI exactly.
+
+07:04.711 --> 07:09.457
+It uses the TCP/IP model, which has four layers.
+
+07:09.507 --> 07:14.150
+Its application layer takes over the top three layers of OSI.
+
+07:14.200 --> 07:16.889
+Its transport layer is the same.
+
+07:16.939 --> 07:20.070
+Its internet layer is the network layer.
+
+07:20.120 --> 07:24.683
+And its link layer joins the data link and the physical layers.
+
+07:24.734 --> 07:27.195
+OSI is the textbook model.
+
+07:27.245 --> 07:30.800
+TCP/IP is what really runs.
+
+07:31.045 --> 07:34.445
+Now watch Asha's request go down the layers.
+
+07:34.495 --> 07:36.207
+The browser writes a message:
+
+07:36.257 --> 07:40.752
+GET, slash. A request for the home page.
+
+07:40.802 --> 07:42.548
+That is the data.
+
+07:42.598 --> 07:45.582
+The transport layer adds a TCP header,
+
+07:45.632 --> 07:47.514
+with port numbers.
+
+07:47.564 --> 07:49.558
+Now it is a segment.
+
+07:49.609 --> 07:52.229
+The network layer adds an IP header,
+
+07:52.280 --> 07:55.342
+with the source and destination addresses.
+
+07:55.393 --> 07:57.342
+Now it is a packet.
+
+07:57.393 --> 08:00.945
+The data link layer adds a header with physical addresses,
+
+08:00.995 --> 08:03.467
+and a trailer for error checking.
+
+08:03.518 --> 08:05.411
+Now it is a frame.
+
+08:05.461 --> 08:08.604
+The physical layer turns the frame into bits.
+
+08:08.655 --> 08:11.548
+This wrapping is called encapsulation.
+
+08:11.598 --> 08:15.377
+At the destination, each layer removes its own header,
+
+08:15.427 --> 08:17.695
+and hands the rest upwards.
+
+08:17.745 --> 08:22.152
+In this real example, the whole frame is ninety-six bytes.
+
+08:22.397 --> 08:24.433
+So, part one.
+
+08:24.484 --> 08:28.832
+A network joins computers, so that they can share data.
+
+08:28.882 --> 08:31.171
+Its shape is the topology.
+
+08:31.222 --> 08:33.707
+Data crosses it as packets.
+
+08:33.756 --> 08:38.047
+The work is divided into layers, and each layer wraps the data in a
+
+08:38.097 --> 08:39.241
+header.
+
+08:39.291 --> 08:41.741
+Now, let us go to the bottom layer,
+
+08:41.791 --> 08:44.561
+and see how a bit becomes a signal.
+
+08:48.406 --> 08:51.716
+Asha's request is now a string of bits.
+
+08:51.766 --> 08:55.284
+But a wire cannot carry a zero or a one.
+
+08:55.334 --> 08:57.261
+It can only carry a signal:
+
+08:57.311 --> 09:00.897
+a voltage, a pulse of light, a radio wave.
+
+09:00.947 --> 09:03.931
+A signal can be analog, changing smoothly,
+
+09:03.981 --> 09:05.738
+like a sound wave.
+
+09:05.788 --> 09:08.216
+Or digital, with a few fixed levels,
+
+09:08.266 --> 09:10.795
+like the steps of a staircase.
+
+09:10.845 --> 09:14.613
+An analog signal is described by three things.
+
+09:14.663 --> 09:16.943
+Its amplitude, the height.
+
+09:16.993 --> 09:20.181
+Its frequency, the number of cycles every second,
+
+09:20.231 --> 09:22.091
+measured in hertz.
+
+09:22.141 --> 09:25.216
+And its phase, where the wave starts.
+
+09:25.266 --> 09:29.729
+Bandwidth is the range of frequencies that a channel can carry.
+
+09:29.974 --> 09:33.181
+But signals do not arrive as they left.
+
+09:33.231 --> 09:35.363
+Three things damage them.
+
+09:35.413 --> 09:36.340
+Attenuation:
+
+09:36.390 --> 09:38.965
+the signal loses energy over distance,
+
+09:39.015 --> 09:42.306
+so amplifiers and repeaters are needed.
+
+09:42.356 --> 09:43.045
+Distortion:
+
+09:43.095 --> 09:46.113
+different frequencies travel at different speeds,
+
+09:46.163 --> 09:48.102
+so the shape changes.
+
+09:48.152 --> 09:48.943
+And noise:
+
+09:48.993 --> 09:52.454
+unwanted energy from heat, from neighbouring wires,
+
+09:52.504 --> 09:54.090
+from lightning.
+
+09:54.140 --> 09:56.909
+What matters is the signal to noise ratio,
+
+09:56.959 --> 09:58.999
+measured in decibels.
+
+09:59.049 --> 10:02.056
+Ten times the power is ten decibels.
+
+10:02.106 --> 10:04.854
+A thousand times is thirty decibels.
+
+10:05.099 --> 10:07.636
+So how fast can a channel go?
+
+10:07.686 --> 10:11.465
+Nyquist answered this for a channel with no noise.
+
+10:11.515 --> 10:13.852
+The bit rate is two times the bandwidth,
+
+10:13.902 --> 10:17.443
+times log base two of the number of signal levels.
+
+10:17.493 --> 10:20.522
+A three thousand hertz line, with two levels,
+
+10:20.572 --> 10:23.511
+carries six thousand bits per second.
+
+10:23.561 --> 10:26.306
+With four levels, twelve thousand.
+
+10:26.356 --> 10:28.852
+But real channels have noise.
+
+10:28.902 --> 10:32.761
+Shannon showed that the greatest possible bit rate is the bandwidth,
+
+10:32.811 --> 10:37.022
+times log base two of one plus the signal to noise ratio.
+
+10:37.072 --> 10:39.977
+A telephone line has about three thousand hertz,
+
+10:40.027 --> 10:44.227
+and thirty-five decibels, a ratio of about three thousand.
+
+10:44.277 --> 10:45.068
+The answer:
+
+10:45.118 --> 10:48.227
+about thirty-five thousand bits per second.
+
+10:48.277 --> 10:51.295
+No clever design can beat this limit.
+
+10:51.345 --> 10:55.286
+That is why dial-up modems stayed in the tens of kilobits.
+
+10:55.531 --> 10:59.102
+Next, how are bits turned into signal levels?
+
+10:59.152 --> 11:01.193
+This is line coding.
+
+11:01.243 --> 11:05.647
+Take the bits zero one zero zero one one one zero.
+
+11:05.697 --> 11:08.579
+In NRZ-L, the level tells the bit:
+
+11:08.629 --> 11:11.431
+zero is high, one is low.
+
+11:11.481 --> 11:14.488
+But a long run of equal bits gives no change,
+
+11:14.538 --> 11:16.863
+and the receiver loses count.
+
+11:16.913 --> 11:20.329
+In NRZ-I, a one makes the level change,
+
+11:20.379 --> 11:22.318
+and a zero leaves it.
+
+11:22.368 --> 11:26.295
+That fixes the runs of ones, but not of zeros.
+
+11:26.345 --> 11:30.431
+In Manchester coding, every bit has a change in the middle.
+
+11:30.481 --> 11:33.806
+A one goes up, and a zero goes down.
+
+11:33.856 --> 11:38.022
+The receiver can always recover the clock from these changes.
+
+11:38.072 --> 11:40.545
+The price is double the bandwidth.
+
+11:40.595 --> 11:43.650
+Classic Ethernet used Manchester coding.
+
+11:43.895 --> 11:47.523
+One cable can be shared by many conversations.
+
+11:47.573 --> 11:49.670
+This is multiplexing.
+
+11:49.720 --> 11:52.045
+In frequency division multiplexing,
+
+11:52.095 --> 11:54.750
+every user gets a band of frequencies,
+
+11:54.800 --> 11:59.591
+like radio stations on a dial, or channels on cable television.
+
+11:59.641 --> 12:02.852
+In time division multiplexing, users take turns,
+
+12:02.902 --> 12:04.977
+in fixed time slots.
+
+12:05.027 --> 12:09.023
+The telephone T one line gives each of twenty-four voice channels eight
+
+12:09.073 --> 12:12.307
+bits in turn, plus one framing bit.
+
+12:12.357 --> 12:14.852
+That is one hundred and ninety-three bits,
+
+12:14.902 --> 12:17.386
+every hundred and twenty-five microseconds,
+
+12:17.436 --> 12:21.636
+which makes one point five four four megabits per second.
+
+12:21.686 --> 12:24.170
+And in wavelength division multiplexing,
+
+12:24.220 --> 12:28.127
+different colours of light share a single optical fibre.
+
+12:28.372 --> 12:30.613
+Now, the road itself.
+
+12:30.663 --> 12:34.159
+Guided media carry signals along a cable.
+
+12:34.209 --> 12:37.307
+Twisted pair is two copper wires twisted together,
+
+12:37.357 --> 12:39.682
+so that noise cancels out.
+
+12:39.732 --> 12:44.341
+The category six cable in Asha's lab carries one gigabit per second,
+
+12:44.391 --> 12:46.386
+up to a hundred metres.
+
+12:46.436 --> 12:49.818
+Coaxial cable has a copper core, an insulator,
+
+12:49.868 --> 12:51.682
+and a braided shield.
+
+12:51.732 --> 12:56.113
+It was used in early Ethernet, and in cable television.
+
+12:56.163 --> 13:00.227
+And optical fibre carries light inside a glass core.
+
+13:00.277 --> 13:02.636
+Because of total internal reflection,
+
+13:02.686 --> 13:05.954
+the light stays inside, even round bends.
+
+13:06.004 --> 13:08.363
+Fibre is immune to electrical noise,
+
+13:08.413 --> 13:10.375
+and carries terabits.
+
+13:10.425 --> 13:13.807
+Almost all traffic between continents travels this way,
+
+13:13.857 --> 13:15.593
+along the sea floor.
+
+13:15.838 --> 13:18.591
+Unguided media need no cable.
+
+13:18.641 --> 13:22.875
+Radio waves, below one gigahertz, spread in all directions,
+
+13:22.925 --> 13:24.898
+and pass through walls.
+
+13:24.948 --> 13:28.943
+Microwaves, above one gigahertz, travel in a straight beam,
+
+13:28.993 --> 13:31.988
+between towers that can see each other.
+
+13:32.038 --> 13:36.579
+Infrared, as in a remote control, cannot pass through walls.
+
+13:36.629 --> 13:40.977
+Wi-Fi and mobile phones use radio and microwaves.
+
+13:41.027 --> 13:44.466
+For the longest reach, we use satellites.
+
+13:44.516 --> 13:48.398
+A geostationary satellite sits thirty-six thousand kilometres up,
+
+13:48.448 --> 13:52.988
+and turns with the Earth, so it seems to hang fixed in the sky.
+
+13:53.038 --> 13:57.807
+The signal needs about a quarter of a second to go up and come down.
+
+13:57.857 --> 14:00.409
+Low orbit satellites are much closer,
+
+14:00.459 --> 14:02.548
+so the delay is small.
+
+14:02.793 --> 14:04.148
+Part two.
+
+14:04.198 --> 14:06.682
+A bit travels as a signal.
+
+14:06.732 --> 14:09.273
+Bandwidth and noise limit its speed,
+
+14:09.323 --> 14:12.057
+by the laws of Nyquist and Shannon.
+
+14:12.107 --> 14:14.739
+Line codes decide the levels.
+
+14:14.789 --> 14:17.239
+Multiplexing shares the line.
+
+14:17.289 --> 14:20.887
+And the medium is copper, glass, or air.
+
+14:20.937 --> 14:23.228
+The bits are now travelling.
+
+14:23.278 --> 14:23.659
+Next:
+
+14:23.709 --> 14:26.389
+how do we know that they arrived correctly?
+
+14:30.234 --> 14:32.407
+The bits are on the wire.
+
+14:32.457 --> 14:35.691
+But a stream of bits is just a stream.
+
+14:35.741 --> 14:38.759
+The data link layer builds order on top of it,
+
+14:38.809 --> 14:41.907
+between two machines joined by one link.
+
+14:41.957 --> 14:43.930
+It has three jobs.
+
+14:43.980 --> 14:44.475
+Framing:
+
+14:44.525 --> 14:46.987
+cutting the stream into frames.
+
+14:47.037 --> 14:47.919
+Error control:
+
+14:47.969 --> 14:52.919
+finding damaged frames, and sometimes repairing or resending them.
+
+14:52.969 --> 14:54.214
+And flow control:
+
+14:54.264 --> 14:58.203
+stopping a fast sender from drowning a slow receiver.
+
+14:58.253 --> 15:01.214
+On a shared channel, there is a fourth job:
+
+15:01.264 --> 15:03.296
+deciding who may speak.
+
+15:03.541 --> 15:05.316
+First, framing.
+
+15:05.366 --> 15:09.248
+How does the receiver know where a frame begins and ends?
+
+15:09.298 --> 15:13.612
+One way is to put a special flag in front and behind.
+
+15:13.662 --> 15:17.464
+But what if the flag pattern appears inside the data?
+
+15:17.514 --> 15:22.157
+In byte stuffing, the sender adds an escape byte before any flag or
+
+15:22.207 --> 15:24.873
+escape that occurs in the data.
+
+15:24.923 --> 15:29.362
+In bit stuffing, used by HDLC, the flag is zero,
+
+15:29.412 --> 15:31.453
+six ones, zero.
+
+15:31.503 --> 15:35.760
+The sender inserts a zero after every five ones in the data,
+
+15:35.810 --> 15:39.566
+so six ones can never appear inside a frame.
+
+15:39.616 --> 15:42.226
+The receiver removes them again.
+
+15:42.276 --> 15:42.805
+Look:
+
+15:42.855 --> 15:48.498
+the data one one one one one one one zero becomes one one one one one
+
+15:48.548 --> 15:50.671
+zero one one zero.
+
+15:50.916 --> 15:52.566
+Now, errors.
+
+15:52.616 --> 15:54.703
+Noise may flip a bit.
+
+15:54.753 --> 15:56.601
+How can we find it?
+
+15:56.651 --> 15:59.248
+The simplest idea is parity.
+
+15:59.298 --> 16:03.839
+Add one extra bit, so that the number of ones is even.
+
+16:03.889 --> 16:06.748
+If a single bit flips, the count becomes odd,
+
+16:06.798 --> 16:08.737
+and the receiver knows.
+
+16:08.787 --> 16:12.544
+But two flips cancel out, and parity is fooled.
+
+16:12.594 --> 16:16.021
+To do better, we need the idea of distance.
+
+16:16.071 --> 16:19.976
+The Hamming distance between two code words is the number of positions
+
+16:20.026 --> 16:21.816
+in which they differ.
+
+16:21.866 --> 16:25.816
+If every pair of valid code words is at least d apart,
+
+16:25.866 --> 16:30.669
+we can detect d minus one errors, and we can correct up to d minus one,
+
+16:30.719 --> 16:32.126
+over two.
+
+16:32.371 --> 16:35.385
+The Hamming code corrects a single-bit error.
+
+16:35.435 --> 16:36.851
+Take four data bits:
+
+16:36.901 --> 16:39.578
+one, zero, one, one.
+
+16:39.628 --> 16:43.021
+The check bits go at the positions that are powers of two:
+
+16:43.071 --> 16:45.181
+one, two, and four.
+
+16:45.231 --> 16:49.908
+Each check bit makes the parity of its own group of positions even.
+
+16:49.958 --> 16:53.635
+Here they work out to zero, one, and zero.
+
+16:53.685 --> 16:58.556
+The seven-bit code word is zero one one zero zero one one.
+
+16:58.606 --> 17:02.090
+Now suppose position five flips in transit.
+
+17:02.140 --> 17:04.533
+The receiver repeats the checks.
+
+17:04.583 --> 17:06.351
+Check one fails.
+
+17:06.401 --> 17:08.056
+Check two passes.
+
+17:08.106 --> 17:09.908
+Check four fails.
+
+17:09.958 --> 17:12.271
+Read the failures as a binary number:
+
+17:12.320 --> 17:14.453
+one, zero, one.
+
+17:14.502 --> 17:16.078
+That is five.
+
+17:16.127 --> 17:18.885
+The damaged bit is at position five.
+
+17:18.935 --> 17:22.058
+Flip it back, and the error is repaired.
+
+17:22.303 --> 17:25.760
+A stronger tool is the cyclic redundancy check.
+
+17:25.810 --> 17:30.692
+Both sides agree on a generator, here one zero zero one.
+
+17:30.742 --> 17:35.124
+The data is one zero zero one one one zero one.
+
+17:35.174 --> 17:38.078
+The sender adds three zeros, and divides,
+
+17:38.128 --> 17:41.601
+using exclusive OR instead of subtraction.
+
+17:41.651 --> 17:44.397
+The remainder is one zero zero.
+
+17:44.447 --> 17:48.408
+The sender transmits the data, followed by the remainder.
+
+17:48.458 --> 17:52.181
+The receiver divides everything by the same generator.
+
+17:52.231 --> 17:56.397
+A remainder of zero means that the frame is accepted.
+
+17:56.447 --> 17:59.442
+Now suppose one bit flips on the way.
+
+17:59.492 --> 18:04.033
+The remainder is no longer zero, and the frame is thrown away.
+
+18:04.083 --> 18:07.374
+Ethernet uses a thirty-two bit CRC.
+
+18:07.424 --> 18:11.363
+It catches every single-bit error, and every burst shorter than its
+
+18:11.413 --> 18:12.513
+length.
+
+18:12.758 --> 18:15.761
+What happens to a frame that is thrown away?
+
+18:15.811 --> 18:17.954
+It must be sent again.
+
+18:18.004 --> 18:21.954
+This is called ARQ, automatic repeat request.
+
+18:22.004 --> 18:25.022
+In stop-and-wait, the sender sends one frame,
+
+18:25.072 --> 18:27.533
+and waits for an acknowledgement.
+
+18:27.583 --> 18:31.636
+It is safe, but the line is idle most of the time.
+
+18:31.686 --> 18:35.670
+Sliding window protocols keep many frames in flight.
+
+18:35.720 --> 18:38.136
+The sender may send a window of frames,
+
+18:38.186 --> 18:41.943
+say four, before the first acknowledgement returns.
+
+18:41.993 --> 18:45.499
+If frame two is lost, go-back-N sends frame two again,
+
+18:45.549 --> 18:47.977
+and every frame after it.
+
+18:48.027 --> 18:51.068
+Selective repeat sends again only frame two,
+
+18:51.118 --> 18:54.329
+and the receiver keeps the others in a buffer.
+
+18:54.379 --> 18:57.785
+It saves bandwidth, but needs more memory.
+
+18:58.031 --> 19:01.493
+On a shared cable, two machines may speak at once,
+
+19:01.543 --> 19:03.761
+and their frames collide.
+
+19:03.811 --> 19:07.806
+The earliest idea, Aloha, was to send whenever you like,
+
+19:07.856 --> 19:11.181
+and try again if no acknowledgement comes.
+
+19:11.231 --> 19:14.806
+It can use only eighteen percent of the channel.
+
+19:14.856 --> 19:17.977
+Carrier sense multiple access improves on this:
+
+19:18.027 --> 19:22.068
+listen first, and send only if the channel is free.
+
+19:22.118 --> 19:24.295
+Ethernet adds collision detection:
+
+19:24.345 --> 19:26.670
+keep listening while you send.
+
+19:26.720 --> 19:29.511
+If you hear a collision, stop at once,
+
+19:29.561 --> 19:33.091
+send a jam signal, and wait a random time.
+
+19:33.141 --> 19:37.420
+After the first collision, wait zero or one slots.
+
+19:37.470 --> 19:40.250
+After the second, zero to three.
+
+19:40.300 --> 19:43.147
+After the third, zero to seven.
+
+19:43.197 --> 19:45.591
+The range doubles each time.
+
+19:45.641 --> 19:48.659
+This is binary exponential backoff.
+
+19:48.709 --> 19:51.818
+So that the sender always notices a collision,
+
+19:51.868 --> 19:55.477
+the smallest Ethernet frame is sixty-four bytes.
+
+19:55.527 --> 19:59.068
+Wi-Fi cannot hear a collision, so it avoids one,
+
+19:59.118 --> 20:02.434
+using small request and clear-to-send messages.
+
+20:02.679 --> 20:05.398
+Let us look at Ethernet itself.
+
+20:05.448 --> 20:08.602
+Every network card has a MAC address,
+
+20:08.652 --> 20:11.932
+forty-eight bits, written in hexadecimal.
+
+20:11.982 --> 20:14.364
+The first half names the maker.
+
+20:14.414 --> 20:16.693
+The second half is the card.
+
+20:16.743 --> 20:19.273
+An Ethernet frame carries a preamble,
+
+20:19.323 --> 20:22.023
+the destination address, the source address,
+
+20:22.073 --> 20:25.977
+a type, between forty-six and 1500 bytes of data,
+
+20:26.027 --> 20:31.352
+and a four byte CRC. A switch reads the source address of every frame
+
+20:31.402 --> 20:36.011
+it receives, and learns which port that machine is on.
+
+20:36.061 --> 20:39.954
+When the destination is known, the switch sends the frame to that one
+
+20:40.004 --> 20:41.557
+port only.
+
+20:41.607 --> 20:45.307
+When it is not known, the switch floods the frame everywhere,
+
+20:45.357 --> 20:48.375
+like a hub, and learns from the reply.
+
+20:48.425 --> 20:52.274
+That is why a switch is so much better than a hub.
+
+20:52.520 --> 20:55.773
+Two more protocols for point to point links.
+
+20:55.823 --> 20:59.193
+HDLC, high level data link control,
+
+20:59.243 --> 21:01.636
+puts a flag at each end of the frame,
+
+21:01.686 --> 21:04.420
+and carries an address, a control field,
+
+21:04.470 --> 21:07.659
+the information, and a CRC.
+
+21:07.709 --> 21:11.205
+The control field tells the three kinds of frame.
+
+21:11.255 --> 21:13.841
+Information frames carry data.
+
+21:13.891 --> 21:18.205
+Supervisory frames carry acknowledgements and flow control.
+
+21:18.255 --> 21:21.614
+Unnumbered frames set up and close the link.
+
+21:21.664 --> 21:24.307
+PPP, the point to point protocol,
+
+21:24.357 --> 21:27.943
+is used on connections to an Internet provider.
+
+21:27.993 --> 21:31.864
+It uses byte stuffing, and has a protocol field.
+
+21:31.914 --> 21:34.841
+Its link control protocol sets up the line,
+
+21:34.891 --> 21:38.649
+and checks the user, before any packet is sent.
+
+21:38.895 --> 21:40.352
+Part three.
+
+21:40.402 --> 21:43.205
+The data link layer cuts bits into frames,
+
+21:43.255 --> 21:46.307
+and finds errors with parity, Hamming codes,
+
+21:46.357 --> 21:48.057
+and CRC.
+
+21:48.107 --> 21:52.250
+It repairs them by sending again, with a sliding window.
+
+21:52.300 --> 21:57.568
+On a shared cable, CSMA/CD manages the collisions.
+
+21:57.618 --> 22:00.784
+Ethernet and the switch connect the machines.
+
+22:00.834 --> 22:03.750
+But all this happens on one link.
+
+22:03.800 --> 22:06.184
+How does a packet cross many?
+
+22:10.029 --> 22:12.725
+A frame moves only one hop.
+
+22:12.775 --> 22:15.429
+But Asha's packet must cross many hops,
+
+22:15.479 --> 22:17.373
+and many networks.
+
+22:17.423 --> 22:20.350
+This is the job of the network layer.
+
+22:20.400 --> 22:23.441
+It forwards packets, one router at a time,
+
+22:23.491 --> 22:25.566
+and it decides the route.
+
+22:25.616 --> 22:28.498
+The network can offer a connectionless service,
+
+22:28.548 --> 22:30.214
+with datagrams.
+
+22:30.264 --> 22:33.077
+Each packet carries the full destination address,
+
+22:33.127 --> 22:35.429
+and is routed on its own.
+
+22:35.479 --> 22:37.668
+Two packets may take different paths,
+
+22:37.718 --> 22:39.873
+and arrive out of order.
+
+22:39.923 --> 22:42.350
+The Internet works this way.
+
+22:42.400 --> 22:45.441
+Or it can offer a connection oriented service,
+
+22:45.491 --> 22:47.475
+with virtual circuits.
+
+22:47.525 --> 22:52.157
+A path is set up first, every packet carries a short circuit number,
+
+22:52.207 --> 22:54.532
+and all packets follow the same path,
+
+22:54.582 --> 22:55.886
+in order.
+
+22:56.131 --> 23:00.077
+To route a packet, every machine needs an address.
+
+23:00.127 --> 23:03.304
+An IPv4 address has thirty-two bits,
+
+23:03.354 --> 23:06.066
+written as four decimal numbers.
+
+23:06.116 --> 23:09.134
+Originally, addresses were divided into classes,
+
+23:09.184 --> 23:11.156
+by their first bits.
+
+23:11.206 --> 23:13.122
+Class A begins with zero:
+
+23:13.172 --> 23:17.009
+the first number goes from one to one twenty-six.
+
+23:17.059 --> 23:19.247
+Class B begins with one zero:
+
+23:19.297 --> 23:21.986
+one twenty-eight to one ninety-one.
+
+23:22.036 --> 23:24.679
+Class C begins with one one zero:
+
+23:24.729 --> 23:27.191
+one ninety-two to two twenty-three.
+
+23:27.241 --> 23:31.191
+Class D, from two twenty-four, is for multicast.
+
+23:31.241 --> 23:33.316
+Class E is reserved.
+
+23:33.366 --> 23:35.770
+Some addresses are special.
+
+23:35.820 --> 23:39.043
+A host part of all ones is a broadcast.
+
+23:39.093 --> 23:43.861
+And 127.0.0.1 is the loopback address:
+
+23:43.911 --> 23:45.011
+yourself.
+
+23:45.256 --> 23:49.384
+Classes waste addresses, so we use subnet masks.
+
+23:49.434 --> 23:51.975
+The mask has ones for the network part,
+
+23:52.025 --> 23:54.588
+and zeros for the host part.
+
+23:54.638 --> 23:56.247
+Take the lab network:
+
+23:56.297 --> 24:01.713
+192.168.10.0/24.
+
+24:01.763 --> 24:04.656
+It has two hundred and fifty-four hosts.
+
+24:04.706 --> 24:06.679
+We want four labs.
+
+24:06.729 --> 24:10.338
+Borrow two more bits for the network: /26,
+
+24:10.388 --> 24:15.781
+a mask of 255.255.255.192.
+
+24:15.831 --> 24:22.236
+Now there are four subnets, starting at .0, .64, .128,
+
+24:22.286 --> 24:24.441
+and .192.
+
+24:24.491 --> 24:28.963
+Each has sixty-two hosts, because the first address names the network,
+
+24:29.013 --> 24:31.395
+and the last is the broadcast.
+
+24:31.445 --> 24:34.213
+A router looks up the destination in its table,
+
+24:34.263 --> 24:36.851
+and uses the longest matching prefix.
+
+24:37.097 --> 24:39.657
+How does a router fill its table?
+
+24:39.707 --> 24:41.918
+By a routing algorithm.
+
+24:41.968 --> 24:43.986
+The optimality principle says:
+
+24:44.036 --> 24:46.986
+if the best route from A to F passes through B,
+
+24:47.036 --> 24:51.247
+then the best route from B to F is the rest of the same path.
+
+24:51.297 --> 24:55.304
+So all the best routes to one destination form a tree.
+
+24:55.354 --> 24:58.020
+Dijkstra's algorithm builds it.
+
+24:58.070 --> 25:01.520
+Start at the source, with distance zero.
+
+25:01.570 --> 25:04.816
+Repeatedly, take the nearest node not yet finished,
+
+25:04.866 --> 25:07.077
+and update its neighbours.
+
+25:07.127 --> 25:10.611
+Here, the cheapest route from A to F costs thirteen,
+
+25:10.661 --> 25:13.372
+through C, B, D, and E.
+
+25:13.422 --> 25:16.952
+Every router that knows the whole map can do this.
+
+25:17.002 --> 25:21.226
+This is link state routing, used by OSPF.
+
+25:21.472 --> 25:24.577
+Distance vector routing needs no map.
+
+25:24.627 --> 25:28.543
+Each router keeps a table of its distance to every destination,
+
+25:28.593 --> 25:32.304
+and shares it with its neighbours, again and again.
+
+25:32.354 --> 25:35.657
+B tells A: I am one hop from C.
+
+25:35.707 --> 25:36.782
+So A learns:
+
+25:36.832 --> 25:39.043
+I am two hops from C.
+
+25:39.093 --> 25:43.122
+This is the Bellman-Ford method, used in RIP.
+
+25:43.172 --> 25:45.361
+But it has a weakness.
+
+25:45.411 --> 25:47.645
+Good news travels fast.
+
+25:47.695 --> 25:50.225
+Bad news travels slowly.
+
+25:50.275 --> 25:54.600
+If the link from B to C fails, B hears from A that A can reach C in
+
+25:54.650 --> 25:57.986
+two hops, so B decides that it is three.
+
+25:58.036 --> 26:00.054
+Then A decides four.
+
+26:00.104 --> 26:02.532
+They count upward, forever.
+
+26:02.582 --> 26:05.418
+This is the count to infinity problem.
+
+26:05.468 --> 26:10.068
+RIP cures it by declaring that sixteen hops means infinity.
+
+26:10.313 --> 26:13.657
+Let us open an IPv4 packet.
+
+26:13.707 --> 26:17.293
+It starts with a header of at least twenty bytes.
+
+26:17.343 --> 26:19.225
+The version, four.
+
+26:19.275 --> 26:20.861
+The header length.
+
+26:20.911 --> 26:22.520
+The total length.
+
+26:22.570 --> 26:25.588
+An identification, flags, and an offset,
+
+26:25.638 --> 26:27.873
+used for fragmentation.
+
+26:27.923 --> 26:31.770
+A time to live, which every router reduces by one.
+
+26:31.820 --> 26:37.111
+At zero, the packet is discarded, so no packet can wander forever.
+
+26:37.161 --> 26:37.963
+The protocol:
+
+26:38.013 --> 26:43.236
+six for TCP, seventeen for UDP. A header checksum.
+
+26:43.286 --> 26:46.566
+And the source and destination addresses.
+
+26:46.616 --> 26:49.873
+Different links have different maximum sizes.
+
+26:49.923 --> 26:52.895
+If a packet is bigger than the next link allows,
+
+26:52.945 --> 26:55.566
+the router cuts it into fragments.
+
+26:55.616 --> 26:58.373
+A packet with four thousand bytes of data,
+
+26:58.423 --> 27:01.543
+crossing a link with an MTU of 1500,
+
+27:01.593 --> 27:04.736
+becomes three fragments, with 1480,
+
+27:04.786 --> 27:09.077
+1480, and one thousand and forty bytes of data.
+
+27:09.127 --> 27:11.932
+Only the destination puts them together.
+
+27:12.177 --> 27:14.252
+Three small protocols help IP.
+
+27:14.302 --> 27:17.930
+First, how does a new machine get its address?
+
+27:17.980 --> 27:19.862
+DHCP.
+
+27:19.912 --> 27:22.612
+The machine broadcasts a Discover.
+
+27:22.662 --> 27:25.475
+A server answers with an Offer.
+
+27:25.525 --> 27:27.873
+The machine sends a Request.
+
+27:27.923 --> 27:31.055
+The server confirms with an Acknowledgement.
+
+27:31.105 --> 27:34.157
+The address is leased for some hours.
+
+27:34.207 --> 27:39.612
+Second, a packet must finally be delivered to a physical MAC address.
+
+27:39.662 --> 27:41.748
+ARP asks the whole network:
+
+27:41.798 --> 27:44.100
+who has this IP address?
+
+27:44.150 --> 27:48.248
+Only the owner replies, with its MAC address.
+
+27:48.298 --> 27:50.827
+RARP does the reverse.
+
+27:50.877 --> 27:54.248
+Third, ICMP carries errors and tests:
+
+27:54.298 --> 27:57.066
+destination unreachable, time exceeded,
+
+27:57.116 --> 27:59.545
+and the echo of every ping.
+
+27:59.791 --> 28:03.560
+We have almost run out of IPv4 addresses,
+
+28:03.610 --> 28:06.555
+because there are only four billion.
+
+28:06.605 --> 28:09.964
+IPv6 has one hundred and twenty-eight bits,
+
+28:10.014 --> 28:13.226
+written in hexadecimal, in eight groups.
+
+28:13.276 --> 28:16.282
+A double colon skips a run of zeros.
+
+28:16.332 --> 28:20.089
+Its header is simpler, with a fixed size of forty bytes,
+
+28:20.139 --> 28:21.816
+and no checksum.
+
+28:21.866 --> 28:25.816
+It has built-in security and automatic configuration.
+
+28:25.866 --> 28:28.101
+The world cannot switch in one day,
+
+28:28.151 --> 28:31.328
+so the two versions live together, by dual stack,
+
+28:31.378 --> 28:33.646
+tunnelling, and translation.
+
+28:33.696 --> 28:39.045
+Meanwhile, NAT lets a whole network share a single public address.
+
+28:39.291 --> 28:40.680
+Part four.
+
+28:40.730 --> 28:45.021
+The network layer carries a packet across many networks.
+
+28:45.071 --> 28:50.010
+Every machine has an IP address, and subnet masks divide it into network
+
+28:50.060 --> 28:51.396
+and host.
+
+28:51.446 --> 28:53.998
+Routers choose paths with Dijkstra,
+
+28:54.048 --> 28:56.316
+or with distance vectors.
+
+28:56.366 --> 29:00.896
+DHCP, ARP, and ICMP help.
+
+29:00.946 --> 29:04.112
+Now the packet has reached the right machine.
+
+29:04.162 --> 29:06.670
+But which program on that machine?
+
+29:10.516 --> 29:13.791
+The packet has arrived at the right computer.
+
+29:13.841 --> 29:16.382
+But a computer runs a browser, mail,
+
+29:16.432 --> 29:18.644
+a game, all at once.
+
+29:18.694 --> 29:22.405
+So the transport layer gives every program a port number,
+
+29:22.455 --> 29:24.451
+16 bits long.
+
+29:24.501 --> 29:28.916
+The well-known ports run from 0 to 1023.
+
+29:28.966 --> 29:32.519
+80 is the web, 443 is the secure web,
+
+29:32.569 --> 29:36.564
+25 is mail, and 53 is DNS.
+
+29:36.614 --> 29:40.837
+An IP address together with a port number is a socket.
+
+29:40.887 --> 29:43.769
+The pair of sockets, source and destination,
+
+29:43.819 --> 29:46.110
+names one conversation.
+
+29:46.160 --> 29:48.791
+The transport layer offers two services:
+
+29:48.841 --> 29:51.848
+UDP, which is simple and connectionless,
+
+29:51.898 --> 29:55.896
+and TCP, which is reliable and connection oriented.
+
+29:56.141 --> 29:58.598
+UDP is the simple one.
+
+29:58.648 --> 30:00.848
+Its header is only eight bytes:
+
+30:00.898 --> 30:03.632
+source port, destination port, length,
+
+30:03.682 --> 30:05.121
+and checksum.
+
+30:05.171 --> 30:08.644
+It does not set up a connection, does not acknowledge,
+
+30:08.694 --> 30:10.666
+and does not resend.
+
+30:10.716 --> 30:13.666
+So it is fast, with little delay.
+
+30:13.716 --> 30:18.076
+It is used for DNS queries, for voice and video calls,
+
+30:18.126 --> 30:23.385
+and for online games, where a late packet is worse than a lost one.
+
+30:23.630 --> 30:26.178
+TCP is the careful one.
+
+30:26.228 --> 30:29.553
+Its header carries the ports, a sequence number,
+
+30:29.603 --> 30:34.008
+an acknowledgement number, flags such as SYN, ACK,
+
+30:34.058 --> 30:36.940
+and FIN, and a window size.
+
+30:36.990 --> 30:42.440
+Before any data moves, TCP opens a connection with a three-way handshake.
+
+30:42.490 --> 30:47.485
+Asha's computer sends SYN, with sequence number one thousand.
+
+30:47.535 --> 30:51.860
+The server replies SYN plus ACK, with its own number,
+
+30:51.910 --> 30:55.701
+five thousand, and acknowledgement one thousand and one.
+
+30:55.751 --> 31:00.349
+Asha's computer answers ACK, five thousand and one.
+
+31:00.399 --> 31:02.883
+Now both sides are ready.
+
+31:02.933 --> 31:04.985
+Every byte is numbered.
+
+31:05.035 --> 31:08.610
+The receiver acknowledges the next byte it expects.
+
+31:08.660 --> 31:12.269
+If the acknowledgement does not arrive before the timer runs out,
+
+31:12.319 --> 31:14.849
+the sender sends the segment again.
+
+31:14.899 --> 31:20.453
+To close, each side sends a FIN, and the other side acknowledges it.
+
+31:20.698 --> 31:23.451
+TCP also controls speed.
+
+31:23.501 --> 31:26.133
+Flow control protects the receiver.
+
+31:26.183 --> 31:30.019
+In every acknowledgement, the receiver announces its window:
+
+31:30.069 --> 31:32.758
+how many more bytes it can hold.
+
+31:32.808 --> 31:36.212
+The sender never has more than that in flight.
+
+31:36.262 --> 31:39.178
+Congestion control protects the network.
+
+31:39.228 --> 31:42.928
+The sender starts slowly, with a window of one segment,
+
+31:42.978 --> 31:45.735
+and doubles it every round trip.
+
+31:45.785 --> 31:47.860
+This is slow start.
+
+31:47.910 --> 31:52.928
+At a threshold, it grows by only one segment per round trip.
+
+31:52.978 --> 31:55.883
+When a loss shows that the network is full,
+
+31:55.933 --> 32:00.030
+it cuts the window in half, and starts growing again.
+
+32:00.080 --> 32:02.212
+The picture is a sawtooth.
+
+32:02.262 --> 32:04.894
+And the throughput is roughly the window size,
+
+32:04.944 --> 32:07.521
+divided by the round trip time.
+
+32:07.766 --> 32:09.757
+Now, back to Asha.
+
+32:09.807 --> 32:13.973
+She typed a name, but the network needs an address.
+
+32:14.023 --> 32:19.655
+DNS, the domain name system, is the telephone directory of the Internet.
+
+32:19.705 --> 32:21.098
+Names form a tree:
+
+32:21.148 --> 32:26.076
+the root at the top, then top level domains like .com and .in,
+
+32:26.126 --> 32:28.576
+then .ac.in, then DU.
+
+32:28.626 --> 32:31.973
+Her computer asks its local resolver.
+
+32:32.023 --> 32:35.519
+If the resolver does not know, it asks a root server,
+
+32:35.569 --> 32:36.485
+which says:
+
+32:36.535 --> 32:38.882
+ask the server for .in.
+
+32:38.932 --> 32:40.201
+That server says:
+
+32:40.251 --> 32:43.814
+ask the server for du.ac.in.
+
+32:43.864 --> 32:47.132
+That server knows, and gives the address.
+
+32:47.182 --> 32:50.178
+The resolver keeps it for a while, called caching,
+
+32:50.228 --> 32:52.587
+and passes it on to Asha.
+
+32:52.637 --> 32:53.939
+Records have types:
+
+32:53.989 --> 32:57.882
+A holds an IP address, MX names the mail server,
+
+32:57.932 --> 33:02.146
+NS names a name server, and CNAME is an alias.
+
+33:02.391 --> 33:05.041
+Now Asha's browser can speak.
+
+33:05.091 --> 33:06.712
+AURL has parts:
+
+33:06.762 --> 33:12.916
+the scheme, HTTPS; the host, www.du.ac.in; and the
+
+33:12.966 --> 33:14.132
+path.
+
+33:14.182 --> 33:18.257
+First comes the TCP connection, on port 443,
+
+33:18.307 --> 33:20.621
+and TLS encrypts it.
+
+33:20.671 --> 33:22.746
+Then HTTP.
+
+33:22.796 --> 33:28.155
+The request has a method, a path, and a version: GET, slash, HTTP
+
+33:28.205 --> 33:29.871
+one point one.
+
+33:29.921 --> 33:33.541
+Then headers, like Host, and a blank line.
+
+33:33.591 --> 33:35.882
+The server replies with a status line:
+
+33:35.932 --> 33:37.837
+200 OK.
+
+33:37.887 --> 33:41.087
+Then headers, and then the page itself.
+
+33:41.137 --> 33:44.178
+Codes that start with two mean success.
+
+33:44.228 --> 33:46.519
+Three means redirection.
+
+33:46.569 --> 33:48.916
+Four means a mistake by the client,
+
+33:48.966 --> 33:52.030
+like 404, not found.
+
+33:52.080 --> 33:54.939
+Five means a failure of the server.
+
+33:54.989 --> 33:59.030
+The browser reads the page, and asks for the pictures and styles in
+
+33:59.080 --> 34:00.611
+the same way.
+
+34:00.857 --> 34:05.132
+Mail, files, and remote login follow the same pattern.
+
+34:05.182 --> 34:09.917
+To send an email, a program talks to a mail server with SMTP,
+
+34:09.967 --> 34:11.881
+on port 25.
+
+34:11.931 --> 34:15.404
+To read it, the program collects it with POP three,
+
+34:15.455 --> 34:18.326
+which downloads the mail, or IMAP,
+
+34:18.376 --> 34:20.598
+which keeps it on the server.
+
+34:20.648 --> 34:23.576
+FTP moves files, using two connections:
+
+34:23.626 --> 34:26.120
+a control connection on port 21,
+
+34:26.170 --> 34:28.609
+and a separate data connection.
+
+34:28.659 --> 34:32.234
+Telnet gives a remote terminal, but it sends everything,
+
+34:32.284 --> 34:35.109
+even passwords, as plain text.
+
+34:35.159 --> 34:39.543
+So today we use SSH, which encrypts it all.
+
+34:39.789 --> 34:41.893
+Now see the whole journey.
+
+34:41.944 --> 34:43.893
+Asha presses Enter.
+
+34:43.944 --> 34:46.542
+DNS finds the address.
+
+34:46.592 --> 34:49.143
+TCP opens a connection.
+
+34:49.194 --> 34:51.792
+HTTP writes the request.
+
+34:51.842 --> 34:52.792
+Headers wrap it:
+
+34:52.842 --> 34:55.667
+TCP, IP, Ethernet.
+
+34:55.717 --> 34:57.894
+Bits leave through the cable.
+
+34:57.944 --> 35:00.394
+Switches pass the frame along.
+
+35:00.444 --> 35:04.087
+Routers choose the next hop, again and again.
+
+35:04.137 --> 35:07.848
+Light carries it under the sea, to a data centre.
+
+35:07.899 --> 35:10.859
+There, every layer opens its envelope,
+
+35:10.910 --> 35:13.667
+and the web server writes a reply.
+
+35:13.717 --> 35:16.120
+It travels all the way back.
+
+35:16.171 --> 35:19.928
+And on Asha's screen, her result appears.
+
+35:19.978 --> 35:22.019
+In less than a second.
+
+35:22.069 --> 35:24.726
+That is a computer network.
