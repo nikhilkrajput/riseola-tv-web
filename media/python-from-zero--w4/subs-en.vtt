@@ -1,0 +1,264 @@
+WEBVTT
+
+00:00:04.150 --> 00:00:07.116
+A function is a named block of code.
+
+00:00:07.116 --> 00:00:10.411
+You write it once and use it many times.
+
+00:00:10.411 --> 00:00:15.436
+Start with the word def, then the name,
+brackets and a colon.
+
+00:00:15.436 --> 00:00:17.413
+Indent the lines inside.
+
+00:00:17.413 --> 00:00:22.191
+The code does not run until you call the
+function by name.
+
+00:00:22.191 --> 00:00:26.640
+This saves time and keeps your program
+tidy and clear.
+
+00:00:27.340 --> 00:00:31.076
+Parameters let you give values to a
+function.
+
+00:00:31.076 --> 00:00:34.396
+The return word sends a result back out.
+
+00:00:34.396 --> 00:00:38.713
+This is different from print, which only
+shows text.
+
+00:00:38.713 --> 00:00:45.355
+If a function returns a value, you can
+store it, add to it or pass it to another
+
+00:00:45.355 --> 00:00:46.102
+function.
+
+00:00:46.102 --> 00:00:52.660
+Think of a function as a small machine:
+values go in, and one result comes out.
+
+00:00:53.360 --> 00:00:56.771
+Variables made inside a function are
+local.
+
+00:00:56.771 --> 00:00:59.785
+They disappear when the function ends.
+
+00:00:59.785 --> 00:01:03.513
+A default value lets a caller skip a
+parameter.
+
+00:01:03.513 --> 00:01:08.906
+For example, a base ticket price can be
+ten unless you give another.
+
+00:01:08.906 --> 00:01:12.634
+Keep functions small and give them clear
+names.
+
+00:01:12.634 --> 00:01:16.600
+Then you can test each one with a few easy
+inputs.
+
+00:01:17.300 --> 00:01:22.770
+A function is a named block of code that
+you can use again and again.
+
+00:01:22.770 --> 00:01:27.288
+You already use built-in functions such as
+print and len.
+
+00:01:27.288 --> 00:01:29.508
+Now you will write your own.
+
+00:01:29.508 --> 00:01:33.630
+Use the word def, then a name, brackets
+and a colon.
+
+00:01:34.330 --> 00:01:36.220
+Indent the body.
+
+00:01:37.330 --> 00:01:40.589
+Here is the example from the lesson.
+
+00:01:40.589 --> 00:01:44.030
+Pause to read it, and try it yourself.
+
+00:01:44.730 --> 00:01:51.038
+The code in the body runs only when you
+call the function by writing its name with
+
+00:01:51.038 --> 00:01:51.730
+brackets.
+
+00:01:51.730 --> 00:01:53.576
+Here it shows "Welcome!"
+
+00:01:53.576 --> 00:01:54.076
+twice.
+
+00:01:54.038 --> 00:01:58.730
+A function can take parameters, which are
+values you give it.
+
+00:01:59.430 --> 00:02:02.689
+Here is the example from the lesson.
+
+00:02:02.689 --> 00:02:06.130
+Pause to read it, and try it yourself.
+
+00:02:06.830 --> 00:02:11.514
+The value you pass in the call is called
+an argument.
+
+00:02:11.514 --> 00:02:15.138
+Most useful functions give a result back.
+
+00:02:15.138 --> 00:02:16.110
+Use return.
+
+00:02:16.810 --> 00:02:20.069
+Here is the example from the lesson.
+
+00:02:20.069 --> 00:02:23.510
+Pause to read it, and try it yourself.
+
+00:02:24.210 --> 00:02:25.469
+This shows 60.
+
+00:02:25.469 --> 00:02:25.969
+0.
+
+00:02:25.648 --> 00:02:30.953
+The return line sends the value back and
+ends the function.
+
+00:02:30.953 --> 00:02:33.740
+A function with two parameters:
+
+00:02:34.440 --> 00:02:37.699
+Here is the example from the lesson.
+
+00:02:37.699 --> 00:02:41.140
+Pause to read it, and try it yourself.
+
+00:02:41.840 --> 00:02:46.852
+Choose a clear name that says what the
+function does.
+
+00:02:46.852 --> 00:02:50.161
+Small functions are easier to test.
+
+00:02:50.161 --> 00:02:54.700
+Check yourself: What is the value of
+area(4, 5)?
+
+00:02:55.400 --> 00:02:58.980
+The path from defining a function to
+calling it..
+
+00:03:01.400 --> 00:03:05.724
+There is an important difference between
+print and return.
+
+00:03:05.724 --> 00:03:08.035
+print shows text on the screen.
+
+00:03:08.035 --> 00:03:14.073
+return hands a value back to the code that
+called the function, so you can use it
+
+00:03:14.073 --> 00:03:14.573
+again.
+
+00:03:15.220 --> 00:03:18.479
+Here is the example from the lesson.
+
+00:03:18.479 --> 00:03:21.920
+Pause to read it, and try it yourself.
+
+00:03:22.620 --> 00:03:23.849
+This shows 15.
+
+00:03:23.849 --> 00:03:29.115
+If double only printed the value, you
+could not add 1 to it.
+
+00:03:29.115 --> 00:03:32.889
+Variables made inside a function are
+local.
+
+00:03:32.889 --> 00:03:36.400
+They exist only while the function runs.
+
+00:03:37.100 --> 00:03:40.359
+Here is the example from the lesson.
+
+00:03:40.359 --> 00:03:43.800
+Pause to read it, and try it yourself.
+
+00:03:44.500 --> 00:03:48.926
+Outside the function, the name total does
+not exist.
+
+00:03:48.926 --> 00:03:51.565
+Using it there causes an error.
+
+00:03:51.565 --> 00:03:55.310
+You can set a default value for a
+parameter.
+
+00:03:56.010 --> 00:03:59.269
+Here is the example from the lesson.
+
+00:03:59.269 --> 00:04:02.710
+Pause to read it, and try it yourself.
+
+00:04:03.410 --> 00:04:04.737
+This shows 5.
+
+00:04:04.737 --> 00:04:06.166
+0 and then 14.
+
+00:04:06.166 --> 00:04:13.210
+Functions can call other functions, and
+they can use loops and lists.
+
+00:04:13.910 --> 00:04:17.169
+Here is the example from the lesson.
+
+00:04:17.169 --> 00:04:20.610
+Pause to read it, and try it yourself.
+
+00:04:21.310 --> 00:04:22.504
+This shows 6.
+
+00:04:22.504 --> 00:04:23.004
+0.
+
+00:04:22.688 --> 00:04:26.912
+Write a function once and reuse it
+everywhere.
+
+00:04:26.912 --> 00:04:34.260
+Check yourself: What does ticketprice(8)
+return when the age is under 12 and the
+
+00:04:34.260 --> 00:04:35.270
+base is 10?
+
+00:04:35.970 --> 00:04:40.250
+Values going into a function and a result
+coming back..
+
+00:04:41.970 --> 00:04:44.920
+Qualities of a well-written function..
+
+00:04:47.970 --> 00:04:50.670
+Now try the quiz for this week.

@@ -1,0 +1,200 @@
+WEBVTT
+
+00:00:04.150 --> 00:00:07.156
+A list finds items by position.
+
+00:00:07.156 --> 00:00:11.908
+A dictionary finds items by a name, called
+a key.
+
+00:00:11.908 --> 00:00:13.944
+Each key has a value.
+
+00:00:13.944 --> 00:00:16.950
+Use curly brackets and a colon.
+
+00:00:17.650 --> 00:00:20.909
+Here is the example from the lesson.
+
+00:00:20.909 --> 00:00:24.350
+Pause to read it, and try it yourself.
+
+00:00:25.050 --> 00:00:26.350
+This shows 7.
+
+00:00:26.350 --> 00:00:28.350
+Keys must be unique.
+
+00:00:28.350 --> 00:00:30.650
+They are often strings.
+
+00:00:30.650 --> 00:00:35.150
+Change or add an entry by assigning to a
+key.
+
+00:00:35.850 --> 00:00:39.109
+Here is the example from the lesson.
+
+00:00:39.109 --> 00:00:42.550
+Pause to read it, and try it yourself.
+
+00:00:43.250 --> 00:00:45.460
+Remove one with del.
+
+00:00:46.250 --> 00:00:49.509
+Here is the example from the lesson.
+
+00:00:49.509 --> 00:00:52.950
+Pause to read it, and try it yourself.
+
+00:00:53.650 --> 00:00:58.683
+Looking up a key that does not exist
+causes an error.
+
+00:00:58.683 --> 00:01:01.246
+Use in to check first, or .
+
+00:01:01.246 --> 00:01:03.810
+get, which gives a default.
+
+00:01:04.510 --> 00:01:07.769
+Here is the example from the lesson.
+
+00:01:07.769 --> 00:01:11.210
+Pause to read it, and try it yourself.
+
+00:01:11.910 --> 00:01:14.464
+The second line shows 0.
+
+00:01:14.464 --> 00:01:17.869
+Loop through a dictionary with .
+
+00:01:17.869 --> 00:01:18.720
+items().
+
+00:01:19.420 --> 00:01:22.679
+Here is the example from the lesson.
+
+00:01:22.679 --> 00:01:26.120
+Pause to read it, and try it yourself.
+
+00:01:26.820 --> 00:01:29.770
+A very common pattern is counting.
+
+00:01:30.470 --> 00:01:33.729
+Here is the example from the lesson.
+
+00:01:33.729 --> 00:01:37.170
+Pause to read it, and try it yourself.
+
+00:01:37.870 --> 00:01:41.868
+This shows {'red': 2, 'blue': 1}.
+
+00:01:41.868 --> 00:01:49.136
+Check yourself: For stock = {"apples":
+12}, what does stock.
+
+00:01:49.136 --> 00:01:51.680
+get("kiwis", 0) give?
+
+00:01:52.380 --> 00:01:56.390
+A dictionary holds keys that each point to
+a value..
+
+00:01:58.380 --> 00:02:02.774
+Programs often need to keep data after
+they stop.
+
+00:02:02.774 --> 00:02:05.644
+A file stores text on your disk.
+
+00:02:05.644 --> 00:02:09.501
+Python opens a file with the open
+function.
+
+00:02:09.501 --> 00:02:12.550
+To read a file, use with open(...)
+
+00:02:13.250 --> 00:02:16.350
+The with line closes the file for you.
+
+00:02:17.050 --> 00:02:20.309
+Here is the example from the lesson.
+
+00:02:20.309 --> 00:02:23.750
+Pause to read it, and try it yourself.
+
+00:02:24.450 --> 00:02:28.410
+To work line by line, loop over the file.
+
+00:02:29.110 --> 00:02:32.369
+Here is the example from the lesson.
+
+00:02:32.369 --> 00:02:35.810
+Pause to read it, and try it yourself.
+
+00:02:36.510 --> 00:02:40.719
+Each line ends with a hidden new-line
+mark.
+
+00:02:40.719 --> 00:02:41.893
+The method .
+
+00:02:41.893 --> 00:02:46.983
+strip() removes it, and also any spaces at
+the ends.
+
+00:02:46.983 --> 00:02:50.800
+To write, add "w" as a second argument.
+
+00:02:51.500 --> 00:02:54.330
+It replaces the old content.
+
+00:02:55.030 --> 00:02:58.289
+Here is the example from the lesson.
+
+00:02:58.289 --> 00:03:01.730
+Pause to read it, and try it yourself.
+
+00:03:02.430 --> 00:03:05.362
+The \n means "start a new line".
+
+00:03:05.362 --> 00:03:09.394
+Use "a" to add to the end of a file
+instead.
+
+00:03:09.394 --> 00:03:12.692
+Text from a file is always a string.
+
+00:03:12.692 --> 00:03:17.090
+If a line holds "7,Lima", split it on the
+comma.
+
+00:03:17.790 --> 00:03:21.049
+Here is the example from the lesson.
+
+00:03:21.049 --> 00:03:24.490
+Pause to read it, and try it yourself.
+
+00:03:25.190 --> 00:03:30.131
+If the file does not exist, Python shows
+an error.
+
+00:03:30.131 --> 00:03:33.590
+Check the file name and the folder.
+
+00:03:33.590 --> 00:03:37.049
+Check yourself: What does "4,Oslo".
+
+00:03:37.049 --> 00:03:38.630
+split(",") give?
+
+00:03:39.330 --> 00:03:42.430
+The three steps of working with a file..
+
+00:03:45.330 --> 00:03:50.390
+The open, use, close pattern repeated for
+each file..
+
+00:03:51.330 --> 00:03:54.030
+Now try the quiz for this week.

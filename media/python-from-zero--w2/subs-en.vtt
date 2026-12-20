@@ -1,0 +1,245 @@
+WEBVTT
+
+00:00:04.150 --> 00:00:09.910
+A condition is a question that has only
+two answers: True or False.
+
+00:00:09.910 --> 00:00:16.530
+You make one with a comparison, such as
+greater than, less than, or equal to.
+
+00:00:16.530 --> 00:00:18.507
+Be careful with equals.
+
+00:00:18.507 --> 00:00:21.172
+One equals sign stores a value.
+
+00:00:21.172 --> 00:00:25.729
+Two equals signs ask whether two values
+are the same.
+
+00:00:25.729 --> 00:00:28.480
+Mixing them is a common mistake.
+
+00:00:29.180 --> 00:00:33.051
+Use if to run lines only when a condition
+is True.
+
+00:00:33.051 --> 00:00:37.233
+Add elif for more tests, and else for
+everything left.
+
+00:00:37.233 --> 00:00:41.491
+Python checks from the top and stops at
+the first True.
+
+00:00:41.491 --> 00:00:47.531
+Remember the colon at the end of each
+line, and indent the lines below it with
+
+00:00:47.531 --> 00:00:48.460
+four spaces.
+
+00:00:49.160 --> 00:00:51.525
+You can join conditions.
+
+00:00:51.525 --> 00:00:54.875
+With and, both parts must be True.
+
+00:00:54.875 --> 00:00:57.633
+With or, one part is enough.
+
+00:00:57.633 --> 00:01:01.377
+Always test your program at the edges.
+
+00:01:01.377 --> 00:01:06.402
+If the rule says at least 100, try 99, 100
+and 101.
+
+00:01:06.402 --> 00:01:14.580
+Edge values are where small mistakes hide,
+so they give the best test of your code.
+
+00:01:15.280 --> 00:01:18.832
+Programs often need to make choices.
+
+00:01:18.832 --> 00:01:20.904
+In Python you use if.
+
+00:01:20.904 --> 00:01:27.711
+First you need a condition, a question
+with the answer True or False.
+
+00:01:27.711 --> 00:01:30.770
+Comparison signs: == equal to !
+
+00:01:31.470 --> 00:01:39.143
+= not equal to < less than and greater
+than <= less than or equal, = greater than
+
+00:01:39.143 --> 00:01:43.217
+or equal Note that == has two equals
+signs.
+
+00:01:43.217 --> 00:01:45.206
+One = stores a value.
+
+00:01:45.206 --> 00:01:47.290
+Two == ask a question.
+
+00:01:47.990 --> 00:01:51.249
+Here is the example from the lesson.
+
+00:01:51.249 --> 00:01:54.690
+Pause to read it, and try it yourself.
+
+00:01:55.390 --> 00:01:56.812
+This shows True.
+
+00:01:56.812 --> 00:01:59.568
+Now use the condition in an if.
+
+00:01:59.568 --> 00:02:02.679
+Put a colon at the end of the line.
+
+00:02:02.679 --> 00:02:06.590
+Then indent the next lines with four
+spaces.
+
+00:02:07.290 --> 00:02:11.240
+The indented lines run only when the
+condition is True.
+
+00:02:11.940 --> 00:02:15.199
+Here is the example from the lesson.
+
+00:02:15.199 --> 00:02:18.640
+Pause to read it, and try it yourself.
+
+00:02:19.340 --> 00:02:23.858
+The last line has no indent, so it always
+runs.
+
+00:02:23.858 --> 00:02:26.550
+Add else for the other case.
+
+00:02:27.250 --> 00:02:30.509
+Here is the example from the lesson.
+
+00:02:30.509 --> 00:02:33.950
+Pause to read it, and try it yourself.
+
+00:02:34.650 --> 00:02:37.272
+Indentation matters in Python.
+
+00:02:37.272 --> 00:02:42.691
+If the spaces are wrong, you get an error
+or the wrong result.
+
+00:02:42.691 --> 00:02:48.460
+Check yourself: What does the if example
+above show when age = 18?
+
+00:02:49.160 --> 00:02:52.190
+How an if statement makes a decision..
+
+00:02:55.160 --> 00:03:01.013
+A logic gate where both inputs must be on,
+like two conditions joined by and..
+
+00:03:01.013 --> 00:03:05.440
+In the lesson you can move the sliders and
+try it yourself.
+
+00:03:06.140 --> 00:03:09.570
+Sometimes there are more than two cases.
+
+00:03:09.570 --> 00:03:12.142
+Use elif, short for "else if".
+
+00:03:12.142 --> 00:03:15.400
+Python checks the conditions in order.
+
+00:03:15.400 --> 00:03:20.030
+It runs the first one that is True and
+skips the rest.
+
+00:03:20.730 --> 00:03:23.989
+Here is the example from the lesson.
+
+00:03:23.989 --> 00:03:27.430
+Pause to read it, and try it yourself.
+
+00:03:28.130 --> 00:03:34.473
+With goals = 3, the first two conditions
+are False, so else runs.
+
+00:03:34.473 --> 00:03:37.498
+It shows "A high-scoring game".
+
+00:03:37.498 --> 00:03:41.890
+You can join conditions with and, or and
+not.
+
+00:03:41.890 --> 00:03:44.720
+and: both parts must be True.
+
+00:03:45.420 --> 00:03:49.297
+or: at least one part must be True.
+
+00:03:49.297 --> 00:03:52.510
+not: reverses True and False.
+
+00:03:53.210 --> 00:03:56.469
+Here is the example from the lesson.
+
+00:03:56.469 --> 00:03:59.910
+Pause to read it, and try it yourself.
+
+00:04:00.610 --> 00:04:03.077
+You can also test text.
+
+00:04:03.077 --> 00:04:06.294
+Use == to compare two strings.
+
+00:04:06.294 --> 00:04:11.013
+Case matters: "Yes" and "yes" are
+different.
+
+00:04:11.013 --> 00:04:12.300
+The method .
+
+00:04:13.000 --> 00:04:16.740
+lower() changes text to lowercase.
+
+00:04:17.440 --> 00:04:20.699
+Here is the example from the lesson.
+
+00:04:20.699 --> 00:04:24.140
+Pause to read it, and try it yourself.
+
+00:04:24.840 --> 00:04:31.546
+Test your program with values at the
+edges, such as the exact limit.
+
+00:04:31.546 --> 00:04:34.012
+Many mistakes hide there.
+
+00:04:34.012 --> 00:04:39.830
+Check yourself: With x = 5, is x 3 and x <
+5 True or False?
+
+00:04:40.530 --> 00:04:46.386
+A logic gate where either input turns it
+on, like two conditions joined by or..
+
+00:04:46.386 --> 00:04:50.760
+In the lesson you can move the sliders and
+try it yourself.
+
+00:04:51.460 --> 00:04:57.720
+An if, elif, else chain checked from the
+top, taking the first match..
+
+00:04:58.420 --> 00:05:01.120
+Now try the quiz for this week.
