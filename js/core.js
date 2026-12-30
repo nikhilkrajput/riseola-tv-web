@@ -411,7 +411,8 @@ window.RTV = RTV;
       nav.move(dir);
       return;
     }
-    if (c === K.ENTER) { e.preventDefault(); if (nav.cur && nav.cur._enter) nav.cur._enter(nav.cur); return; }
+    // while a new screen is still loading, the focus is on the hidden one before it: a second OK must not open it again
+    if (c === K.ENTER) { e.preventDefault(); if (nav.cur && nav.cur._enter && !closestHidden(nav.cur)) nav.cur._enter(nav.cur); return; }
   }
   RTV.exitApp = function () {
     var m = RTV.modal('<h2>Riseola TV</h2><p>' + (RTV.settings.lang === "hi" ? "क्या आप ऐप बंद करना चाहते हैं?" : "Leave Riseola TV?") + '</p><div class="btns"><div class="btn primary fo first">' + (RTV.settings.lang === "hi" ? "बंद करें" : "Exit") + '</div><div class="btn fo">' + esc(RTV.t("back")) + "</div></div>");
