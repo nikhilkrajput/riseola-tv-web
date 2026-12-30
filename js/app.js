@@ -25,7 +25,7 @@
   // how far a course has got: fraction of lessons finished
   RTV.courseProgress = function (c) {
     var p = RTV.progress.course(c.id), done = 0, n = c.n || 1;
-    RTV.each(p, function (v) { if (v.done) done++; });
+    RTV.each(p, function (v, k) { if (v.done && (c.k !== "orig" || /:video$/.test(k))) done++; });
     return Math.min(1, done / n);
   };
 
@@ -36,7 +36,7 @@
     return '<span class="badge soon">' + esc(t("bSoon")) + "</span>";
   }
   RTV.cardHtml = function (c, extra) {
-    var art = c.poster ? '<img src="' + esc(RTV.url(c.poster)) + '" alt="">' : RTV.cover(c);
+    var art = c.poster ? '<img loading="lazy" src="' + esc(RTV.url(c.poster)) + '" alt="">' : RTV.cover(c);
     var pr = RTV.courseProgress(c);
     return '<div class="card fo' + (extra || "") + '" data-cid="' + esc(c.id) + '"><div class="cv">' + art + '</div><div class="shade"></div>' + badgeOf(c) +
       (c.k !== "soon" ? '<div class="play"></div>' : "") + '<div class="tt">' + esc(c.t) + "</div>" +
@@ -112,7 +112,7 @@
       if (hist.length) rails.push(rail(t("continueL"), hist.slice(0, 12)));
       var orig = ids(cat.featured).filter(function (id) { return cat.courses[id].k === "orig"; });
       var packs = ids(cat.featured).filter(function (id) { return cat.courses[id].k === "pack"; });
-      rails.push(rail(t("origRail"), orig));
+      rails.push(rail(t("origRail"), orig.slice(0, 20), orig.length + " " + t("courses"), orig.length > 20 ? '<div class="card more fo" data-seeall=""><div class="mo">' + esc(t("seeAll")) + "<small>" + orig.length + " " + t("courses") + "</small></div></div>" : ""));
       if (packs.length) rails.push(rail(t("packsRail"), packs, RTV.settings.drafts ? t("draft") : ""));
       rails.push('<div class="rail tiles" data-mem><h2>' + esc(t("collRail")) + '</h2><div class="view"><div class="hs">' + cat.collections.map(collTile).join("") + "</div></div></div>");
       for (i = 0; i < cat.collections.length; i++) {
@@ -124,14 +124,14 @@
       var setHero = RTV.debounce(function (x) { self.hero(x); }, 160);
       wireCards(self.vc, setHero);
       wireTiles(self.vc, setHero);
-      $$("[data-seeall]", self.vc).forEach(function (el) { el._enter = function () { RTV.router.go("list", { coll: el.getAttribute("data-seeall") }); }; });
+      $$("[data-seeall]", self.vc).forEach(function (el) { el._enter = function () { var k = el.getAttribute("data-seeall"); if (k) RTV.router.go("list", { coll: k }); else RTV.router.go("originals"); }; });
       if (orig.length) self.hero(cat.courses[orig[0]]);
     },
     hero: function (c) {
       var el = this.el, art = $(".hero .art", el), info = $(".hero .info", el);
       if (!c || this.heroId === c.id) return;
       this.heroId = c.id;
-      var layer = h('<div class="layer">' + (c.poster ? '<img src="' + esc(RTV.url(c.poster)) + '" alt="">' : c.tile ? '<div style="width:100%;height:100%;background:' + RTV.hueBg(c.hue, 18, 34) + '"></div>' : RTV.cover(c, { big: true, label: false })) + "</div>");
+      var layer = h('<div class="layer">' + (c.poster ? '<img src="' + esc(RTV.url(c.big || c.poster)) + '" alt="">' : c.tile ? '<div style="width:100%;height:100%;background:' + RTV.hueBg(c.hue, 18, 34) + '"></div>' : RTV.cover(c, { big: true, label: false })) + "</div>");
       art.appendChild(layer);
       setTimeout(function () { layer.classList.add("show"); }, 30);
       var olds = $$(".layer", art); for (var i = 0; i < olds.length - 2; i++) art.removeChild(olds[i]);
@@ -219,7 +219,7 @@
     init: function (el, p) {
       var self = this, c = RTV.course(p.id);
       self.c = c;
-      el.innerHTML = '<div class="course"><div class="backdrop">' + (c.poster ? '<img src="' + esc(RTV.url(c.poster)) + '" alt="">' : RTV.cover(c, { big: true, label: false })) + '</div><div class="vs"><div class="vc"><div class="head">' +
+      el.innerHTML = '<div class="course"><div class="backdrop">' + (c.poster ? '<img src="' + esc(RTV.url(c.big || c.poster)) + '" alt="">' : RTV.cover(c, { big: true, label: false })) + '</div><div class="vs"><div class="vc"><div class="head">' +
         kickerOf(c) + "<h1>" + esc(c.t) + "</h1>" + (c.st ? '<div class="sub">' + esc(c.st) + "</div>" : "") + '<div class="meta">' + metaLine(c) + '</div><div class="about">' + esc(c.a) + '</div><div class="btns" data-mem><div class="spinner" style="position:relative;left:0;top:0"></div></div></div><div class="more"></div></div></div></div>';
       ambient(c.hue);
       RTV.loadCourse(c.id, function (err, d) {
@@ -300,11 +300,15 @@
         var pv = RTV.progress.get(c.id, k + ":video");
         if (m.media) {
           btns += '<div class="btn small fo" data-k="' + k + 'v" data-act="video:' + i + '">' + RTV.icon("play") + esc(t("watch")) + "</div>";
-          sub = RTV.fmtTime(m.media.duration) + (m.media.subs && m.media.subs.length ? " · CC" : "");
+          sub = RTV.fmtTime(m.media.duration) + (m.media.film || (m.media.subs && m.media.subs.length) ? " · CC" : "");
           if (m.media.poster) thumb = '<div class="thumb"><img src="' + esc(RTV.url(m.media.poster)) + '" alt=""></div>';
           if (pv) { pct = pv.done ? 1 : (pv.t || 0) / (m.media.duration || 1); done = !!pv.done; }
         } else sub = t("noVideo");
         if (m.quiz && m.quiz.length) btns += '<div class="btn small fo" data-k="' + k + 'q" data-act="quiz:' + i + '">' + RTV.icon("quiz") + esc(t("takeQuiz")) + " · " + m.quiz.length + "</div>";
+        (m.lessons || []).forEach(function (l, j) {
+          var pl = RTV.progress.get(c.id, k + ":l" + j);
+          btns += '<div class="btn small fo" data-k="' + k + "l" + j + '" data-act="read:' + i + ":" + j + '">' + RTV.icon(pl && pl.done ? "check" : "read") + esc(t("readLesson")) + " " + (j + 1) + "</div>";
+        });
         var head = m.group && (i === 0 || d.modules[i - 1].group !== m.group) ? '<h3 class="grp">' + esc(m.group) + "</h3>" : "";
         if (m.synopsis) sub += (sub ? " · " : "") + m.synopsis;
         return head + '<div class="mod' + (thumb ? " has-thumb" : "") + (btns ? "" : " fo") + '" data-mem><div class="num' + (done ? " done" : "") + '">' + (done ? "✓" : i + 1) + "</div>" + thumb + "<h4>" + esc(m.title) + "</h4><p>" + esc(sub) + "</p>" + (btns ? '<div class="btns">' + btns + "</div>" : "") + (pct > 0 ? '<div class="bar"><i style="width:' + Math.round(pct * 100) + '%"></i></div>' : "") + "</div>";

@@ -87,7 +87,7 @@ window.RTV = RTV;
       bWatch: "Watch now", bFull: "Full course", bSoon: "Coming soon", kOrig: "Riseola TV Original", kFrom: "From Riseola", kPack: "Full course · AI-drafted", kSoon: "Coming soon",
       draft: "AI-drafted course, awaiting teacher approval", madeAI: "Made with AI", all: "All", ready: "Ready to watch", soonF: "Coming soon",
       outline: "What you will cover", outcomes: "What you will be able to do", reading: "Further reading", readingNote: "Public-domain editions. Select one to open it on your phone.",
-      week: "Week", module: "Module", part: "Part", min: "min", noResults: "Nothing found. Try another word.", typeToSearch: "Type with the keyboard to search 500+ courses",
+      week: "Week", module: "Module", part: "Part", min: "min", noResults: "Nothing found. Try another word.", typeToSearch: "Type with the keyboard to search 900+ courses",
       language: "Language", langV: "English", subsS: "Subtitles", readAloud: "Read lessons aloud", readAloudD: "Uses the TV's voice, if it has one",
       draftsS: "Show AI-drafted courses", draftsD: "Riseola's course packs before teacher approval", on: "On", off: "Off", server: "Server", clear: "Clear my progress",
       clearD: "Forget what you have watched on this TV", cleared: "Progress cleared", about: "About Riseola TV",
@@ -102,7 +102,7 @@ window.RTV = RTV;
       upNext: "Up next", playNext: "Play now", ended: "You finished this course!", resumed: "Resumed from", setupT: "Connect to your Riseola TV server",
       setupL: "Type the address shown in the window where the server runs, for example 192.168.1.20:4300", connect: "Connect", del: "Delete",
       noVideo: "This video is still being prepared.", scene: "Scene", paused: "Paused", lessonsT: "Lessons", practice: "Practice", project: "Final project",
-      keysSlides: "◀ ▶ scenes    OK pause    BACK exit", onScreen: "On screen", questions: "questions", streamDown: "Videos are offline at the moment. Please try again later.", online: "Use the online version", draftS: "Draft", keysRead: "▲ ▼ scroll    ◀ ▶ lessons    BACK exit"
+      keysSlides: "◀ ▶ scenes    OK pause    BACK exit", onScreen: "On screen", questions: "questions", streamDown: "Videos are offline at the moment. Please try again later.", online: "Use the online version", think: "Think first", draftS: "Draft", keysRead: "▲ ▼ scroll    ◀ ▶ lessons    BACK exit"
     },
     hi: {
       home: "होम", search: "खोजें", subjects: "विषय", collections: "संग्रह", originals: "ओरिजिनल्स", quiz: "क्विज़ नाइट", settings: "सेटिंग्स",
@@ -112,7 +112,7 @@ window.RTV = RTV;
       bWatch: "अभी देखें", bFull: "पूरा कोर्स", bSoon: "जल्द आ रहा है", kOrig: "Riseola TV ओरिजिनल", kFrom: "Riseola से", kPack: "पूरा कोर्स · AI द्वारा तैयार", kSoon: "जल्द आ रहा है",
       draft: "AI द्वारा तैयार कोर्स, शिक्षक की स्वीकृति बाकी", madeAI: "AI से बना", all: "सभी", ready: "देखने के लिए तैयार", soonF: "जल्द आ रहा है",
       outline: "आप क्या सीखेंगे", outcomes: "आप क्या कर पाएँगे", reading: "आगे पढ़ें", readingNote: "सार्वजनिक डोमेन संस्करण। फ़ोन पर खोलने के लिए चुनें।",
-      week: "सप्ताह", module: "मॉड्यूल", part: "भाग", min: "मिनट", noResults: "कुछ नहीं मिला। कोई और शब्द आज़माएँ।", typeToSearch: "500+ कोर्स खोजने के लिए कीबोर्ड से टाइप करें",
+      week: "सप्ताह", module: "मॉड्यूल", part: "भाग", min: "मिनट", noResults: "कुछ नहीं मिला। कोई और शब्द आज़माएँ।", typeToSearch: "900+ कोर्स खोजने के लिए कीबोर्ड से टाइप करें",
       language: "भाषा", langV: "हिन्दी", subsS: "उपशीर्षक", readAloud: "पाठ पढ़कर सुनाएँ", readAloudD: "टीवी की आवाज़ से, अगर उपलब्ध हो",
       draftsS: "AI द्वारा तैयार कोर्स दिखाएँ", draftsD: "शिक्षक की स्वीकृति से पहले के कोर्स", on: "चालू", off: "बंद", server: "सर्वर", clear: "मेरी प्रगति मिटाएँ",
       clearD: "इस टीवी पर देखा गया सब भूल जाएँ", cleared: "प्रगति मिटा दी गई", about: "Riseola TV के बारे में",
@@ -127,7 +127,7 @@ window.RTV = RTV;
       upNext: "अगला", playNext: "अभी चलाएँ", ended: "आपने यह कोर्स पूरा कर लिया!", resumed: "यहाँ से जारी:", setupT: "अपने Riseola TV सर्वर से जुड़ें",
       setupL: "सर्वर की विंडो में दिखाया गया पता लिखें, जैसे 192.168.1.20:4300", connect: "जुड़ें", del: "मिटाएँ",
       noVideo: "यह वीडियो अभी तैयार हो रहा है।", scene: "दृश्य", paused: "रुका हुआ", lessonsT: "पाठ", practice: "अभ्यास", project: "अंतिम प्रोजेक्ट",
-      keysSlides: "◀ ▶ दृश्य    OK रोकें    BACK बाहर", onScreen: "स्क्रीन पर", questions: "प्रश्न", streamDown: "वीडियो अभी उपलब्ध नहीं हैं। कृपया बाद में कोशिश करें।", online: "ऑनलाइन संस्करण चलाएँ", draftS: "ड्राफ़्ट", keysRead: "▲ ▼ स्क्रॉल    ◀ ▶ पाठ    BACK बाहर"
+      keysSlides: "◀ ▶ दृश्य    OK रोकें    BACK बाहर", onScreen: "स्क्रीन पर", questions: "प्रश्न", streamDown: "वीडियो अभी उपलब्ध नहीं हैं। कृपया बाद में कोशिश करें।", online: "ऑनलाइन संस्करण चलाएँ", think: "पहले सोचिए", draftS: "ड्राफ़्ट", keysRead: "▲ ▼ स्क्रॉल    ◀ ▶ पाठ    BACK बाहर"
     }
   };
   RTV.t = function (k) { var l = W[RTV.settings.lang] || W.en; return l[k] != null ? l[k] : (W.en[k] != null ? W.en[k] : k); };

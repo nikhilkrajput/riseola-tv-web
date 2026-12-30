@@ -3,8 +3,8 @@
   "use strict";
   var $ = RTV.$, $$ = RTV.$$, esc = RTV.esc, h = RTV.h, t = RTV.t, nav = RTV.nav, S = RTV.screens, K = RTV.K;
 
-  function loadScript(src, done) {
-    if (window.Hls) return done();
+  function loadScript(src, name, done) {
+    if (window[name]) return done();
     var s = document.createElement("script"); s.src = src; s.onload = function () { done(); }; s.onerror = function () { done(new Error("load")); };
     document.head.appendChild(s);
   }
@@ -19,6 +19,8 @@
       RTV.loadCourse(p.id, function (err, d) {
         if (err || !d) { RTV.toast(t("serverDown")); RTV.router.back(); return; }
         self.d = d;
+        var media = d.modules[self.mi].media;
+        if (media && media.film) { self.loadFilm(media); return; }
         if (!RTV.cat.isStatic) { self.setup(); return; }
         // public web copy: the streams live on another server, named in media.json (read each time, so it can move)
         RTV.get("media.json?t=" + Date.now(), function (e, m) {
@@ -29,19 +31,44 @@
         });
       });
     },
+    // a drawn film (js/film.js): the scenes come with the catalogue, the voice is a sound file that also is the clock
+    loadFilm: function (media) {
+      var self = this, el = self.el;
+      loadScript("vendor/film-draw.js", "RiseolaDraw", function (e) {
+        if (e || !window.RiseolaDraw) { RTV.toast(t("noVideo")); RTV.router.back(); return; }
+        RTV.get(media.film, function (er, f) {
+          if (!el.parentNode || self.gone) return;
+          if (er || !f || !f.scenes) { RTV.toast(t("serverDown")); RTV.router.back(); return; }
+          self.filmData = f; self.setup();
+        });
+      });
+    },
+    drawFilm: function () {
+      var self = this, v = self.v, f = self.film; if (!v || !f) return;
+      var now = v.currentTime;
+      if (!v.paused && f.thinkAt(now)) {
+        v.pause();
+        self.thinkT = setTimeout(function () { self.endThink(true); }, f.THINK * 1000);
+      }
+      var r = f.draw(now), line = RTV.settings.subs ? r.cue : "";
+      if (line !== self.ccNow) { self.ccNow = line; $(".fcc span", self.el).textContent = line; }
+      f.el.classList.toggle("still", v.paused);
+    },
+    endThink: function (play) { clearTimeout(this.thinkT); if (!this.film || !this.film.hold) return; this.film.hold = false; if (play) this.v.play(); },
     setup: function () {
-      var self = this, el = self.el, m = self.d.modules[self.mi], media = m.media;
+      var self = this, el = self.el, m = self.d.modules[self.mi], media = m.media, fd = self.filmData;
       if (!media) { RTV.toast(t("noVideo")); RTV.router.back(); return; }
       self.key = "m" + self.mi + ":video";
-      el.innerHTML = '<video playsinline preload="auto"></video><div class="spinner"></div><div class="pov"><div class="top"><div class="k">' + esc(self.c.t) + "</div><h2>" + (self.mi + 1) + ". " + esc(m.title) +
+      el.innerHTML = (fd ? '<audio preload="auto"></audio><div class="film"></div>' : '<video playsinline preload="auto"></video>') + '<div class="spinner"></div><div class="pov"><div class="top"><div class="k">' + esc(self.c.t) + "</div><h2>" + (self.mi + 1) + ". " + esc(m.title) +
         '</h2></div><div class="bottom"><div class="times"><span class="l">0:00</span><span class="r">' + RTV.fmtTime(media.duration) + '</span></div><div class="track"><div class="buf"></div><div class="pos"></div><div class="knob"></div></div><div class="ctl" data-mem>' +
         '<div class="rb fo" data-a="rw">' + RTV.icon("back10") + '</div><div class="rb big fo first" data-a="pp">' + RTV.icon("pause") + '</div><div class="rb fo" data-a="ff">' + RTV.icon("fwd10") + "</div>" +
-        (media.subs && media.subs.length ? '<div class="rb fo' + (RTV.settings.subs ? " on" : "") + '" data-a="cc">' + RTV.icon("cc") + "</div>" : "") +
+        (fd || (media.subs && media.subs.length) ? '<div class="rb fo' + (RTV.settings.subs ? " on" : "") + '" data-a="cc">' + RTV.icon("cc") + "</div>" : "") +
         (self.mi + 1 < self.d.modules.length ? '<div class="rb fo" data-a="next">' + RTV.icon("next") + "</div>" : "") +
         (m.quiz && m.quiz.length ? '<div class="rb fo" data-a="quiz">' + RTV.icon("quiz") + "</div>" : "") +
-        '<span class="lab"></span></div></div></div>';
-      var v = self.v = $("video", el);
-      if (RTV.server()) v.crossOrigin = "anonymous";
+        '<span class="lab"></span></div></div></div>' + (fd ? '<div class="fcc"><span></span></div>' : "");
+      var v = self.v = $(fd ? "audio" : "video", el);
+      if (fd) { self.film = new RTV.Film($(".film", el), fd); self.film.begin(); self.drawFilm(); self.drawer = setInterval(function () { self.drawFilm(); }, 90); }
+      if (!fd && RTV.server()) v.crossOrigin = "anonymous";
       (media.subs || []).forEach(function (s, i) {
         var tr = document.createElement("track"); tr.kind = "subtitles"; tr.label = s.label; tr.srclang = s.lang; tr.src = RTV.url(s.src); if (i === 0 && RTV.settings.subs) tr["default"] = true; v.appendChild(tr);
       });
@@ -53,10 +80,11 @@
         if (startAt) { v.addEventListener("loadedmetadata", function once() { v.removeEventListener("loadedmetadata", once); try { v.currentTime = startAt; } catch (e) {} RTV.toast(t("resumed") + " " + RTV.fmtTime(startAt)); }); }
         var pr = v.play(); if (pr && pr["catch"]) pr["catch"](function () {});
       };
-      if (native && !window.MediaSource) { v.src = src; go(); }
+      if (fd) { v.src = RTV.url(fd.audio); go(); }
+      else if (native && !window.MediaSource) { v.src = src; go(); }
       else if (native && /Web0S|webOS|Tizen|SMART-TV/i.test(navigator.userAgent)) { v.src = src; go(); }
       else {
-        loadScript("vendor/hls.min.js", function () {
+        loadScript("vendor/hls.min.js", "Hls", function () {
           if (window.Hls && Hls.isSupported()) { self.hls = new Hls({ maxBufferLength: 30 }); self.hls.loadSource(src); self.hls.attachMedia(v); self.hls.on(Hls.Events.MANIFEST_PARSED, go);
             self.hls.on(Hls.Events.ERROR, function (ev, x) { if (!x.fatal) return; $(".spinner", el).style.display = "none"; RTV.toast(t("streamDown")); if (!v.currentTime && el.parentNode && RTV.router.top() === self) RTV.router.back(); });
           }
@@ -65,10 +93,10 @@
       }
       v.addEventListener("waiting", function () { $(".spinner", el).style.display = ""; });
       v.addEventListener("playing", function () { $(".spinner", el).style.display = "none"; self.ppIcon(); });
-      v.addEventListener("pause", function () { self.ppIcon(); self.show(); });
+      v.addEventListener("pause", function () { if (self.film && self.film.hold) return; self.ppIcon(); self.show(); });
       v.addEventListener("timeupdate", function () { self.tick(); });
       v.addEventListener("ended", function () { self.save(true); self.ended(); });
-      v.addEventListener("error", function () { $(".spinner", el).style.display = "none"; RTV.toast(t("noVideo")); });
+      v.addEventListener("error", function () { $(".spinner", el).style.display = "none"; RTV.toast(t(fd ? "streamDown" : "noVideo")); });
       self.subsMode();
       $$(".rb", el).forEach(function (b) { b._enter = function () { self.act(b.getAttribute("data-a")); }; });
       nav.focus($(".rb.first", el));
@@ -104,10 +132,10 @@
       self.hideT = setTimeout(function () { if (self.v && !self.v.paused && !$(".upnext", self.el)) ov.classList.add("hide"); }, 4500);
     },
     hidden: function () { var ov = $(".pov", this.el); return ov && ov.classList.contains("hide"); },
-    seek: function (dt) { var v = this.v; try { v.currentTime = Math.max(0, Math.min((v.duration || 1e9) - 1, v.currentTime + dt)); } catch (e) {} this.show(); },
+    seek: function (dt) { var v = this.v; this.endThink(true); try { v.currentTime = Math.max(0, Math.min((v.duration || 1e9) - 1, v.currentTime + dt)); } catch (e) {} this.show(); },
     act: function (a) {
       var self = this, v = self.v;
-      if (a === "pp") { if (v.paused) v.play(); else v.pause(); }
+      if (a === "pp") { if (self.film && self.film.hold) self.endThink(true); else if (v.paused) v.play(); else v.pause(); }
       else if (a === "rw") self.seek(-10);
       else if (a === "ff") self.seek(10);
       else if (a === "cc") { RTV.settings.subs = !RTV.settings.subs; RTV.saveSettings(); self.subsMode(); $('[data-a="cc"]', self.el).classList.toggle("on", RTV.settings.subs); }
@@ -142,7 +170,7 @@
     onKey: function (c) {
       var self = this, v = self.v; if (!v) return false;
       var mk = RTV.media(c);
-      if (mk === "play") { v.play(); self.show(); return true; }
+      if (mk === "play") { self.endThink(false); v.play(); self.show(); return true; }
       if (mk === "pause") { v.pause(); return true; }
       if (mk === "playpause") { self.act("pp"); return true; }
       if (mk === "ff") { self.seek(30); return true; }
@@ -162,7 +190,8 @@
     onBack: function () { if (!this.hidden() && this.v && !this.v.paused && !$(".upnext", this.el)) { $(".pov", this.el).classList.add("hide"); return true; } return false; },
     pause: function () { if (this.v) this.v.pause(); },
     destroy: function () {
-      this.save(false);
+      this.save(false); this.gone = true;
+      clearInterval(this.drawer); clearTimeout(this.thinkT);
       clearInterval(this.saver); clearInterval(this.cd); clearTimeout(this.hideT);
       if (this.hls) { try { this.hls.destroy(); } catch (e) {} }
       if (this.v) { try { this.v.pause(); this.v.removeAttribute("src"); this.v.load(); } catch (e) {} }
@@ -283,7 +312,7 @@
     function flush() { if (para.length) { out.push("<p>" + inline(para.join(" ")) + "</p>"); para = []; } }
     while (i < lines.length) {
       var l = lines[i];
-      if (/^```/.test(l)) { flush(); var code = []; i++; while (i < lines.length && !/^```/.test(lines[i])) code.push(lines[i++]); i++; out.push("<pre><code>" + esc(code.join("\n")) + "</code></pre>"); continue; }
+      if (/^```/.test(l)) { flush(); var code = [], pic = /^```visual/.test(l); i++; while (i < lines.length && !/^```/.test(lines[i])) code.push(lines[i++]); i++; if (pic) { out.push(visual(code.join("\n"))); continue; } out.push("<pre><code>" + esc(code.join("\n")) + "</code></pre>"); continue; }
       var m;
       if ((m = /^(#{1,4})\s+(.*)/.exec(l))) { flush(); out.push("<h" + Math.min(3, m[1].length + 1) + ">" + inline(m[2]) + "</h" + Math.min(3, m[1].length + 1) + ">"); i++; continue; }
       if (/^\s*[-*]\s+/.test(l)) { flush(); var ul = []; while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) ul.push("<li>" + inline(lines[i++].replace(/^\s*[-*]\s+/, "")) + "</li>"); out.push("<ul>" + ul.join("") + "</ul>"); continue; }
@@ -302,6 +331,37 @@
     flush();
     return out.join("");
   }
+  // a drawn picture inside a lesson (Riseola's visual blocks); a choice or a picture hunt is written out, as a TV has no pointer
+  var pics = [];
+  function visual(json) {
+    var D = window.RiseolaDraw, v, more = "", k; if (!D) return "";
+    try { v = JSON.parse(json); } catch (e) { return ""; }
+    if (v.type === "figure") return "";
+    if (v.type === "scenario") {
+      var seen = {}, walk = function (key, deep) {
+        var n = v.nodes[key]; if (!n || seen[key] || deep > 3) return ""; seen[key] = 1;
+        return "<p>" + (n.who ? "<strong>" + esc(n.who) + ":</strong> " : "") + esc(n.text) + "</p>" + (n.choices ? "<ul>" + n.choices.map(function (c) { return "<li><strong>" + esc(c.label) + "</strong>" + walk(c.to, deep + 1) + "</li>"; }).join("") + "</ul>" : "");
+      };
+      return '<div class="vis scn">' + (v.title ? "<h4>" + esc(v.title) + "</h4>" : "") + walk(v.start, 0) + "</div>";
+    }
+    if (v.type === "spot") more = "<p>" + esc(v.task) + "</p><ol>" + v.spots.map(function (s) { return "<li><strong>" + esc(s.label) + ":</strong> " + esc(s.why) + "</li>"; }).join("") + "</ol>";
+    try { k = D.pictureOf(v, 0); } catch (e) { return ""; }
+    var lab = v.type === "sim" && v.kind === "lab", moves = (v.type === "animation" && v.kind === "scene") || (lab && v.play);
+    if (moves || lab) pics.push(v);
+    return '<div class="vis"' + (moves || lab ? ' data-pic="' + (pics.length - 1) + '"' : "") + ">" + (v.title ? "<h4>" + esc(v.title) + "</h4>" : "") + '<div class="pic">' + k + "</div>" + (moves || lab ? '<div class="say">' + (lab ? esc(D.labSim(v, D.defaults(v)).read) : "") + "</div>" : "") + (v.caption ? '<div class="capt">' + esc(v.caption) + "</div>" : "") + more + "</div>";
+  }
+  // moves the pictures that are on screen: a scene step by step, an experiment along its own time
+  function playPics(root, n) {
+    var D = window.RiseolaDraw; if (!D) return;
+    $$("[data-pic]", root).forEach(function (el) {
+      var b = el.getBoundingClientRect(); if (b.bottom < 0 || b.top > window.innerHeight) return;
+      var v = pics[+el.getAttribute("data-pic")], html, say;
+      if (v.type === "animation") { if (n % 7) return; el._k = el._k == null ? 0 : (el._k + 1) % v.frames.length; html = D.pictureOf(v, el._k * D.SUB + D.SUB - 1); say = v.frames[el._k].say; }
+      else if (v.play) { el._k = el._k == null ? 0 : (el._k + 1) % 20; var p = D.defaults(v); p.t = v.play.to * Math.min(1, el._k / 15); html = D.pictureOf(v, 0, p); say = D.labSim(v, p).read; }
+      else return;
+      $(".pic", el).innerHTML = html; $(".say", el).textContent = say || "";
+    });
+  }
   RTV.md = md;
   S.reader = {
     side: false,
@@ -310,10 +370,15 @@
       var self = this;
       self.c = RTV.course(p.id); self.mi = p.m; self.li = p.l || 0;
       el.classList.add("reader");
-      RTV.loadCourse(p.id, function (err, d) { self.d = d; self.render(); });
+      RTV.loadCourse(p.id, function (err, d) {
+        self.d = d;
+        if (!d.modules[self.mi].lessons.some(function (l) { return l.body.indexOf("```visual") >= 0; })) return self.render();
+        loadScript("vendor/film-draw.js", "RiseolaDraw", function () { if (!self.gone) { self.render(); var n = 0; self.mover = setInterval(function () { playPics(self.el, n++); }, 500); } });
+      });
     },
     render: function () {
       var self = this, m = self.d.modules[self.mi], l = m.lessons[self.li], el = self.el;
+      pics = [];
       el.innerHTML = '<div class="vs"><div class="vc"><div class="col"><div class="k">' + esc(self.c.t) + " · " + esc(m.title) + " · " + esc(t("readLesson")) + " " + (self.li + 1) + "/" + m.lessons.length + (l.minutes ? " · " + l.minutes + " " + esc(t("min")) : "") +
         "</div><h1>" + esc(l.title) + '</h1><div class="body">' + md(l.body) + '</div><div class="foot btns"></div></div></div></div><div class="scrollhint"></div><div class="keys" style="position:absolute;right:120px;bottom:26px;font-size:20px;color:#6f8792">' + esc(t("keysRead")) + "</div>";
       var foot = $(".foot", el), nextL = self.li + 1 < m.lessons.length;
@@ -347,6 +412,7 @@
       if (!nav.cur && c === K.LEFT) { if (self.li > 0) { self.li--; self.render(); } return true; }
       if (!nav.cur && c === K.ENTER) { RTV.nav.scrollBy(self.vc, 600); return true; }
       return false;
-    }
+    },
+    destroy: function () { this.gone = true; clearInterval(this.mover); }
   };
 })();
